@@ -3,6 +3,7 @@ TODO*.md
 TODO*.txt
 
 # Hugo build output
+public/
 public-en/
 public-ru/
 resources/_gen/

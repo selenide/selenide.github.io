@@ -1,1 +1,1 @@
-hugo server --config hugo.toml,hugo-en.toml --buildFuture --port 4001
+hugo server --buildDrafts --disableFastRender --port=4003 --openBrowser

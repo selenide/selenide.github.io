@@ -1,28 +1,19 @@
 ---
+title: Page Objects
+header: "Page Objects: it's simple!"
+description: "Selenide makes page objects concise and readable. No PageFactory, no initElements, no annotations: just your logic."
 url: documentation/page-objects.html
-
-title :
-header : Page Objects
-
-cssClass: docs
-headerText: >
-  <h4>Documentation</h4>
-  
-  Page Objects
+group: guide
+weight: 10
 ---
 
-{{< documentation-menu >}}
+## Page Objects with Selenide
 
-## Page Objects - it's simple!
+[Page Object](https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/) is a very popular pattern in the QA world.
+For every page you create a separate class, a _page object_, which holds the logic of working with that page's elements.
+The idea is to avoid duplicating locators across tests.
 
-In the QA world, there is a very popular pattern [Page Objects](https://github.com/SeleniumHQ/selenium/wiki/PageFactory).
-It means that for every page you create a separate class - _Page Object_. This class should implement
-logic of working with different page elements.
-It's thought that Page Object helps to avoid duplication of locators in tests. 
-
-Selenide allows you writing more concise and readable Page Objects. 
-
-That's how Page Object looks like with Selenide: 
+Selenide lets you write page objects that are shorter and more readable. This is what a page object looks like with Selenide:
 
 ```java
 public class GoogleSearchPage {
@@ -39,30 +30,44 @@ public class GoogleResultsPage {
 }
 ```
 
-As you see, there is no ```PageFactory```, no ```initElements``` and other garbage like that.
-Your Page Object only contains your logic. 
+As you can see, there's no `PageFactory`, no `initElements` and no other boilerplate like that.
+Your page object contains only your logic.
 
-How the test looks like? Here it is:
+And the test? Here it is:
 
 ```java
-  GoogleSearchPage searchPage = open("/login", GoogleSearchPage.class);
-  GoogleResultsPage resultsPage = searchPage.search("selenide");
-  resultsPage.results().shouldHave(size(10));
-  resultsPage.results().get(0).shouldHave(text("Selenide: Concise UI Tests in Java"));
+GoogleSearchPage searchPage = open("/", GoogleSearchPage.class);
+GoogleResultsPage resultsPage = searchPage.search("selenide");
+resultsPage.results().shouldHave(size(10));
+resultsPage.results().get(0).shouldHave(text("Selenide: Concise UI Tests in Java"));
 ```
 
 Isn't it simple?
 
-## Classic Page Object
+Since Selenide elements are lazy, you can also keep them in plain fields. They're looked up only when used:
 
-There is a very popular style of Page Object that implies creating a separate field for every page element.
-This style has some disadvantages, but if you want, Selenide allows it:
+```java
+public class LoginPage {
+  private final SelenideElement username = $("#username");
+  private final SelenideElement password = $("#password");
+
+  public void loginAs(String user, String pass) {
+    username.setValue(user);
+    password.setValue(pass).pressEnter();
+  }
+}
+```
+
+## Classic page objects
+
+There is a popular style of page object that declares a separate annotated field for every element on the page.
+This style has some disadvantages, but if you want it, Selenide supports it:
 
 ```java
 public class GoogleSearchPage {
   @FindBy(how = How.NAME, using = "q")
   private SelenideElement searchBox;
-  
+
   public GoogleResultsPage search(String query) {
     searchBox.setValue(query).pressEnter();
     return page(GoogleResultsPage.class);
@@ -76,40 +81,43 @@ public class GoogleResultsPage {
 ```
 
 ### What disadvantages?
-One of disadvantages of "classic" style is that it's not dynamic enough.
 
-Imagine you have an alphabet on the screen with 26 letters.
-Do you really want to declare **26 fields** in the page object class - all annotated with `@FindBy`?
+One disadvantage of the classic style is that it isn't dynamic enough.
+
+Imagine a page showing an alphabet of 26 letters.
+Do you really want to declare **26 fields** in your page object, each annotated with `@FindBy`?
 
 ```java
 class AlphabetPage {
-  @Find(By.xpath("//*[@letter='A']"))
+  @FindBy(xpath = "//*[@letter='A']")
   WebElement a;
 
-  @Find(By.xpath("//*[@letter='B']"))
+  @FindBy(xpath = "//*[@letter='B']")
   WebElement b;
-  
+
   // 24 more elements ...
 }
 ```
-And what if user can switch between different languages, each of them has different number of letter?  
-Or wait, are you going to create 7164 different page objects (for every language)? :)  
-Ah yes, there is code generation, Lombok, annotation processing. Go on, let's make your CV swell.  
-You can even ask AI to write these hundreds of page objects...
 
-**Or do you prefer to have a short single method?**
+And what if the user can switch languages, and each language has a different number of letters?
+Or wait, are you going to create 7,164 page objects, one for every language? :)
+Sure, there's code generation, Lombok and annotation processing. Go on, let your CV swell.
+You can even ask an AI to write those hundreds of page objects...
+
+**Or would you rather have one short method?**
 
 ```java
 public void pickLetter(char letter) {
-  $(by("letter", letter)).click();
+  $(by("letter", String.valueOf(letter))).click();
 }
 ```
 
-## Final OOP notice
-Let me remind you that the initial idea behind Page Objects was to encapsulate (read: *hide*) logic of
-working with page elements. Tests should not operate with page elements / locators / XPaths. Tests should use 
-methods of Page Object instead. So, if you even declare fields for page elements, please, make them *private*!
+## A final note on OOP
 
-Let methods of Page Object be public and fields private.
+Remember that the original idea of page objects was to encapsulate (read: _hide_) the logic of working with page elements.
+Tests should not deal with elements, locators or XPaths. They should call the page object's methods instead.
+So even if you declare fields for page elements, please make them _private_!
+
+Methods public, fields private.
 
 Otherwise, OOP is just nonsense.

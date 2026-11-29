@@ -1,336 +1,273 @@
 ---
-title: "Documentation"
-header: "Documentation"
-cssClass: docs
+title: Documentation
+linkTitle: Selenide API
+header: "Poor software doesn't have documentation. Brilliant software doesn't need it."
+description: "Selenide is simple enough that you won't need tons of docs. The whole API is three things: open a page, find an element, act or check. Here is the reference for everything else."
 url: documentation.html
-headerText: >
-  <h4>Poor software <span class="bold">doesn't have</span> documentation.
-  Brilliant software <span class="bold">doesn't need</span> documentation.</h4>
-
-  <div>
-    We are proud to claim that Selenide is so simple that you don't need to read tons of documentation.
-  </div>
-  <div class="mt-1">
-    The whole work with Selenide consists of three simple things!
-  </div>
+outputs: [html]
+menu:
+  main:
+    name: Docs
+    weight: 3
 ---
 
+## Three simple things
 
-{{< documentation-menu >}}
-
-## Three simple things:
-**1.**  Open the page   <br>
-**2.**  $(element).doAction()<br>
-**3.**  $(element).check(condition)<br>
+1. Open the page: `open(url)`
+2. Find an element and act on it: `$(selector).click()`
+3. Check a condition: `$(selector).shouldHave(text("..."))`
 
 ```java
-  open("/login");
-  $("#submit").click();
-  $(".message").shouldHave(text("Hello"));
+open("/login");
+$("#submit").click();
+$(".message").shouldHave(text("Hello"));
 ```
 
-## Use the power of IDE
+That's it. Everything below is detail.
 
-Selenide API consists of few classes. We suggest you to stop reading, open your IDE and start typing.
+## Use the power of your IDE
 
-Just type: `$(selector).` - and IDE will suggest you all available options.
+The Selenide API is just a few classes. We suggest you stop reading, open your IDE and start typing.
 
-<img src="/images/ide-just-start-typing.png" alt="Selenide API: Just start typing"/>
+Type `$(selector).` and your IDE will suggest everything you can do with the element:
 
-Use the power of today's development environments instead of bothering with documentation!
+<img class="docs-img" src="/img/docs/ide-just-start-typing.png" alt="Selenide API: just start typing in your IDE">
 
-<br/>
+Your IDE beats any documentation, and so does your AI assistant: Selenide's API is small and stable, so models write it well.
 
-## Selenide API
+## Selenide API reference
 
-Here is a full <a href="/javadoc/current" target="_blank">Selenide javadoc</a>.
+The complete reference is in the [Selenide javadoc](https://selenide.org/javadoc/current/).
+For a guided tour of how Selenide works inside, see [Selenide on DeepWiki](https://deepwiki.com/selenide/selenide).
+These are the classes you'll use most of the time.
 
-Just for reference, these are Selenide classes you will probably need for work:
+### com.codeborne.selenide.Selenide
 
-<h3>com.codeborne.selenide.Selenide
-  <a target="_blank" href="https://github.com/selenide/selenide/blob/master/statics/src/main/java/com/codeborne/selenide/Selenide.java">[src]</a>
-  <a target="_blank" href="/javadoc/current/com/codeborne/selenide/Selenide.html">[javadoc]</a>
-</h3>
+[source](https://github.com/selenide/selenide/blob/main/statics/src/main/java/com/codeborne/selenide/Selenide.java) · [javadoc](https://selenide.org/javadoc/current/com/codeborne/selenide/Selenide.html)
 
-The core of the library. Main methods are `open`, `$` and `$$` (import static com.codeborne.selenide.Selenide.* for readability):
-<ul>
-  <li><a href="/javadoc/current/com/codeborne/selenide/Selenide.html#open(java.lang.String)">open(String URL)</a> opens the browser (if yet not opened) and loads the URL</li>
-  <li><a href="/javadoc/current/com/codeborne/selenide/Selenide.html#$(java.lang.String)">$(String cssSelector)</a>   – returns object of the SelenideElement class that represents first element found by CSS selector on the page.</li>
-  <li><a href="/javadoc/current/com/codeborne/selenide/Selenide.html#$(org.openqa.selenium.By)">$(By)</a> – returns "first SelenideElement" by the locator of the By class.</li>
-  <li><a href="/javadoc/current/com/codeborne/selenide/Selenide.html#$$(java.lang.String)">$$(String cssSelector)</a>   – returns object of type ElementsCollection that represents collection of all elements found by a CSS selector. </li>
-  <li><a href="/javadoc/current/com/codeborne/selenide/Selenide.html#$$(org.openqa.selenium.By)">$$(By)</a>   – returns "collection of elements" by the locator of By type.</li>
-</ul>
+The core of the library. The main methods are `open`, `$` and `$$`. Import them statically for readability: `import static com.codeborne.selenide.Selenide.*`.
 
-Usually, when you get a SelenideElement object by the Dollar `$` command, you can perform some action on it:
+* `open(String url)` opens the browser (if it isn't open yet) and loads the URL.
+* `$(String cssSelector)` returns a `SelenideElement`: the first element on the page matching the CSS selector.
+* `$(By)` does the same for any `By` locator.
+* `$$(String cssSelector)` returns an `ElementsCollection`: all elements matching the CSS selector.
+* `$$(By)` does the same for any `By` locator.
 
-* `$(byText("Sign in")).click();`
+In Kotlin, where `$` is awkward, use the aliases `element()` and `elements()`.
 
-or even several actions at once:
+When you get a `SelenideElement` with `$`, you can perform an action on it:
 
-* `$(byName("password")).setValue("qwerty").pressEnter();`
+```java
+$(byText("Sign in")).click();
+```
 
-or you can check some condition: 
+or several actions at once:
 
-* `$(".welcome-message").shouldHave(text("Welcome, user!")).`
+```java
+$(byName("password")).setValue("qwerty").pressEnter();
+```
 
-The "Double Dollar" command (`$$`) can be useful when a needed element is a one of a same type. For example, instead of:
+or check a condition:
 
-`$(byXpath("//*[@id='search-results']//a[contains(text(),'selenide.org')]")).click();`
+```java
+$(".welcome-message").shouldHave(text("Welcome, user!"));
+```
 
-you can use more readable and verbose alternative:
+The double dollar `$$` is handy when the element you need is one of many similar ones. Instead of
 
-`$$("#search-results a").findBy(text("selenide.org")).click();`
+```java
+$(byXpath("//*[@id='search-results']//a[contains(text(),'selenide.org')]")).click();
+```
 
-The majority of operations on elements, acquired by the `$` and `$$` commands, have built-in implicit waits depending on a context. This allows in most cases to be not distracted by handling explicitly the waiting for loading of elements while automating testing of dynamic web applications.
+write the more readable
 
-Don't be shy to search for more methods inside the Selenide class that can suit your needs. Just type in your IDE Selenide. and choose the needed option among available IDE proposals.
+```java
+$$("#search-results a").findBy(text("selenide.org")).click();
+```
 
-Here are just a few examples:
+Most operations on elements found by `$` and `$$` wait automatically, as long as the context needs. So in most cases you don't need to think about waiting at all, even on highly dynamic pages.
 
-<a href="/javadoc/current/com/codeborne/selenide/Selenide.html#sleep(long)">sleep()</a>,
-<a href="/javadoc/current/com/codeborne/selenide/Selenide.html#refresh()">refresh()</a> and
-<a href="/javadoc/current/com/codeborne/selenide/Selenide.html#title()">title()</a>, <a href="/javadoc/current/com/codeborne/selenide/Selenide.html#executeJavaScript()">executeJavaScript(String jsCode, Object... arguments)</a>.
+Don't be shy to look for more methods in the `Selenide` class: type `Selenide.` in your IDE and browse the suggestions. A few examples:
+[sleep()](https://selenide.org/javadoc/current/com/codeborne/selenide/Selenide.html#sleep(long)),
+[refresh()](https://selenide.org/javadoc/current/com/codeborne/selenide/Selenide.html#refresh()),
+[title()](https://selenide.org/javadoc/current/com/codeborne/selenide/Selenide.html#title()),
+[executeJavaScript(String jsCode, Object... arguments)](https://selenide.org/javadoc/current/com/codeborne/selenide/Selenide.html#executeJavaScript(java.lang.String,java.lang.Object...)).
 
-Look for more details in [Selenide gitbook](https://selenide.gitbooks.io/user-guide/content/en/selenide-api/selenide.html).
+### com.codeborne.selenide.SelenideElement
 
-<h3>com.codeborne.selenide.SelenideElement
-  <a target="_blank" href="https://github.com/selenide/selenide/blob/master/src/main/java/com/codeborne/selenide/SelenideElement.java">[src]</a>
-  <a target="_blank" href="/javadoc/current/com/codeborne/selenide/SelenideElement.html">[javadoc]</a>
-</h3>
+[source](https://github.com/selenide/selenide/blob/main/src/main/java/com/codeborne/selenide/SelenideElement.java) · [javadoc](https://selenide.org/javadoc/current/com/codeborne/selenide/SelenideElement.html)
 
-The `SelenideElement` class describes an element found on the page. The object of this class can be acquired e.g. by the `$` command. The following useful methods are defined in the class.
+`SelenideElement` represents an element on the page. You usually get one from `$`. It's lazy: Selenide looks the element up only when you use it, and looks it up again if the page has changed.
 
-<h4>
-Inner elements search methods
-</h4>
+#### Finding inner elements
 
 * `find(String cssSelector)` / `$(String cssSelector)`
 * `find(By)` / `$(By)`
 * `findAll(String cssSelector)` / `$$(String cssSelector)`
 * `findAll(By)` / `$$(By)`
 
-Here `$` and `$$` are just more concise "aliases" of `find` and `findAll` methods correspondingly.
-
-Thus, you can specify the search path step by step, building the "locators chain":
+`$` and `$$` are short aliases for `find` and `findAll`. Use them to build a locator chain step by step:
 
 ```java
-$("#header").find("#menu").findAll(".item")
+$("#header").find("#menu").findAll(".item");
 ```
 
-<h4>
-Methods to check element state - assertions
-</h4>
+#### Checks (assertions)
 
-*  `should(Condition)` / `shouldBe(Condition)` / `shouldHave(Condition)`
-*  `shouldNot(Condition)` / `shouldNotBe(Condition)` / `shouldNotHave(Condition)`
+* `should(Condition)` / `shouldBe(Condition)` / `shouldHave(Condition)`
+* `shouldNot(Condition)` / `shouldNotBe(Condition)` / `shouldNotHave(Condition)`
 
-We recommend to choose the convenient alias so the line of code can be easily read like a common english phrase, for example:
+Pick the alias that makes the line read like an English sentence:
 
 ```java
-$("input").should(exist);  
+$("input").should(exist);
 $("input").shouldBe(visible);
 $("input").shouldHave(exactText("Some text"));
 ```
 
-Assertions play role of explicit waits in Selenide. They **wait** for condition (`visible`, `enabled`, `text("some text")`) to be satisfied until timeout reached (the value of `Configuration.timeout` that is set to 4000 ms by default).
-You can use "should-methods" explicitly in order to wait the needed state of element before corresponding action, for example: `$("#submit").shouldBe(enabled).click();`
+Checks are Selenide's explicit waits. They **wait** until the condition (`visible`, `enabled`, `text("some text")`) is met or the timeout runs out. The timeout is `Configuration.timeout`, 4000 ms by default.
+You can use a check before an action to wait for the right state: `$("#submit").shouldBe(enabled).click();`
 
-You can also set the timeout explicitly:
+You can also set the timeout for a single check:
 
 ```java
 $("input").shouldBe(visible, Duration.ofSeconds(30));
 ```
 
-<h4>
-Methods-actions on element
-</h4>
+#### Actions
 
-*  `click()`
-*  `doubleClick()`
-*  `contextClick()`
-*  `hover()`
-*  `setValue(String) / val(String)`
-*  `pressEnter()`
-*  `pressEscape()`
-*  `pressTab()`
-*  `selectRadio(String value)`
-*  `selectOption(String)`
-*  `append(String)`
-*  `dragAndDropTo(String)`
-*  ...
+* `click()`, `doubleClick()`, `contextClick()`, `hover()`
+* `setValue(String)` / `val(String)`, `append(String)`, `clear()`
+* `pressEnter()`, `pressEscape()`, `pressTab()`, `press(Keys...)`
+* `selectOption(String)`, `selectOptionByValue(String)`, `selectRadio(String value)`, `setSelected(boolean)`
+* `dragAndDrop(to("#target"))`, `scrollTo()`, `scrollIntoView(...)`
+* …
 
-The majority of actions returns the object of SelenideElement (the same proxy-element) allowing to build concise method chains: `$("#edit").setValue("text").pressEnter();`.
+Most actions return the same `SelenideElement`, so you can chain them: `$("#edit").setValue("text").pressEnter();`
 
+#### Getting state and attributes
 
-<h4>
-Methods to get element statuses and attribute values
-</h4>
+* `getValue()` / `val()`
+* `attr(String)`, `data(String)`
+* `text()`: the visible text on the page
+* `innerText()`: the text of the element in the DOM
+* `getSelectedOption()`, `getSelectedOptionText()`, `getSelectedOptionValue()`
+* `isDisplayed()`: false if the element is hidden or doesn't exist in the DOM, otherwise true
+* `exists()`: true if the element exists in the DOM, otherwise false
 
-*  `getValue()` / `val()`
-*  `data()`
-*  `attr(String)`
-*  `text()`        // returns "visible text on a page"
-*  `innerText()`   // returns "text of element in DOM"
-*  `getSelectedOption()`
-*  `getSelectedOptionText()`
-*  `getSelectedOptionValue()`
-*  `isDisplayed()` //returns false, if element is hidden (invisible) or if element does not exist in DOM; otherwise - true
-*  `exists()` //returns true, if element exists in DOM, otherwise - false 
+#### Other useful methods
 
-<h4>
-Other useful methods
-</h4>
+* `uploadFromClasspath(String fileName)`, `uploadFile(File...)`
+* `download()`: downloads a file and returns it
+* `screenshot()`: takes a screenshot of just this element
+* `toWebElement()`: gives you the raw Selenium `WebElement`
 
-*  uploadFromClasspath(String fileName)
-*  download()
-*  toWebElement()
-*  uploadFile(File...)
+### com.codeborne.selenide.Condition
 
-Look for more details in [Selenide gitbook](https://selenide.gitbooks.io/user-guide/content/en/selenide-api/selenide-element.html)
+[source](https://github.com/selenide/selenide/blob/main/src/main/java/com/codeborne/selenide/Condition.java) · [javadoc](https://selenide.org/javadoc/current/com/codeborne/selenide/Condition.html)
 
-<h3>com.codeborne.selenide.Condition
-  <a target="_blank" href="https://github.com/selenide/selenide/blob/master/src/main/java/com/codeborne/selenide/Condition.java">[src]</a>
-  <a target="_blank" href="/javadoc/current/com/codeborne/selenide/Condition.html">[javadoc]</a>
-</h3>
+Conditions are used in `should` / `shouldNot` checks. Import them statically to keep the code readable:
 
-Conditions are used in `should` / `shouldNot` constructs. We recommend to import corresponding conditions statically to receive all the advantages of readable code:
+| Condition | Example |
+|---|---|
+| `visible` / `appear` | `$("input").shouldBe(visible)` |
+| `exist` | the element exists in the DOM, possibly hidden |
+| `hidden` / `disappear` | `$(".spinner").should(disappear)` |
+| `enabled` / `disabled` | `$("#submit").shouldBe(enabled)` |
+| `interactable`, `clickable`, `editable` | `$("#name").shouldBe(editable)` |
+| `checked`, `selected`, `focused`, `readonly`, `empty` | `$("h2").shouldBe(empty)` |
+| `text(String)` | substring: `$("h1").shouldHave(text("Hello"))` |
+| `exactText(String)` | the whole text |
+| `textCaseSensitive(String)`, `exactTextCaseSensitive(String)` | |
+| `matchText(String regex)` | `$("#id").shouldHave(matchText("\\d+"))` |
+| `value(String)`, `name(String)`, `id(String)`, `type(String)` | `$("input").shouldHave(value("John"))` |
+| `attribute(name)`, `attribute(name, value)` | `$("#input").shouldHave(attribute("required"))` |
+| `cssClass(String)` | `$("#list li").shouldHave(cssClass("checked"))` |
 
-*   visible / appear   // e.g. $("input").shouldBe(visible)
-*   present / exist    // conditions to wait for element existence in DOM (it can be still hidden) 
-*   hidden / disappear // not(visible)
-*   readonly           // e.g. $("input").shouldBe(readonly)
-*   name               // e.g. $("input").shouldHave(name("fname"))
-*   value              // e.g. $("input").shouldHave(value("John"))
-*   type               // e.g. $("#input").shouldHave(type("checkbox"))
-*   id                 // e.g. $("#input").shouldHave(id("myForm"))
-*   empty              // e.g. $("h2").shouldBe(empty)
-*   attribute(name)    // e.g. $("#input").shouldHave(attribute("required"))
-*   attribute(name, value) // e.g. $("#list li").shouldHave(attribute("class", "active checked"))
-*   cssClass(String)       // e.g. $("#list li").shouldHave(cssClass("checked"))
-*   focused
-*   enabled
-*   disabled
-*   selected
-*   matchText(String regex)
-*   text(String substring)
-*   exactText(String wholeText)
-*   textCaseSensitive(String substring)
-*   exactTextCaseSensitive(String wholeText)
+### com.codeborne.selenide.Selectors
 
-Look for more details in [Selenide gitbook](https://selenide.gitbooks.io/user-guide/content/en/selenide-api/condition.html)
+[source](https://github.com/selenide/selenide/blob/main/src/main/java/com/codeborne/selenide/Selectors.java) · [javadoc](https://selenide.org/javadoc/current/com/codeborne/selenide/Selectors.html)
 
-<h3>com.codeborne.selenide.Selectors
-  <a target="_blank" href="https://github.com/selenide/selenide/blob/master/src/main/java/com/codeborne/selenide/Selectors.java">[src]</a>
-  <a target="_blank" href="/javadoc/current/com/codeborne/selenide/Selectors.html">[javadoc]</a>
-</h3>
+`By` selectors that standard Selenium WebDriver doesn't have: find elements by text, attributes, labels or inside shadow DOM.
 
-The class contains some `By` selectors to locate elements by text or attributes (that may be missed in standard Selenium WebDriver API):
-
-*   <a href="/javadoc/current/com/codeborne/selenide/Selectors.html#byText(java.lang.String)">byText</a>     - search element by exact text
-*   <a href="/javadoc/current/com/codeborne/selenide/Selectors.html#withText(java.lang.String)">withText</a>   - search element by contained text (substring)
-*   <a href="/javadoc/current/com/codeborne/selenide/Selectors.html#by(java.lang.String,java.lang.String)">by(attributeName, attributeValue)</a>    - search by attribute's name and value
-*   <a href="/javadoc/current/com/codeborne/selenide/Selectors.html#byTitle(java.lang.String)">byTitle</a>   - search by attribute "title"
-*   <a href="/javadoc/current/com/codeborne/selenide/Selectors.html#byValue(java.lang.String)">byValue</a>   - search by attribute "value"
-*   <a href="/javadoc/current/com/codeborne/selenide/Selectors.html#byXpath(java.lang.String)">Xpath</a>
-* etc.
+* `byText` finds an element by its exact text, `withText` by a substring.
+* `byLabel` finds an input by the text of its label.
+* `byPlaceholder`, `byTitle`, `byValue`, `byAltText` find elements by those attributes.
+* `byTestId` finds an element by its `data-test-id` attribute.
+* `by(attributeName, attributeValue)` finds an element by any attribute.
+* `shadowCss(selector, shadowHost)` finds an element inside shadow DOM.
+* `byXpath`, `byId`, `byName`, `byClassName`… for everything else.
 
 ```java
-// Examples:
-$(byText("Login")).shouldBe(visible));
-$(By.xpath("//div[text()='Login']")).shouldBe(visible);  // any org.openqa.selenium.By.* selector can be used
-$(byXpath("//div[text()='Login']")).shouldBe(visible);  // or any its alternative from Selectors class 
+$(byText("Login")).shouldBe(visible);
+$(byLabel("Email")).setValue("john@example.com");
+$(By.xpath("//div[text()='Login']")).shouldBe(visible);  // any org.openqa.selenium.By works
+$(byXpath("//div[text()='Login']")).shouldBe(visible);   // or its alternative from Selectors
 ```
 
-Look for more details in [Selenide gitbook](https://selenide.gitbooks.io/user-guide/content/en/selenide-api/selectors.html)
+### com.codeborne.selenide.ElementsCollection
 
- 
+[source](https://github.com/selenide/selenide/blob/main/src/main/java/com/codeborne/selenide/ElementsCollection.java) · [javadoc](https://selenide.org/javadoc/current/com/codeborne/selenide/ElementsCollection.html)
 
-<h3>com.codeborne.selenide.ElementsCollection
-  <a target="_blank" href="https://github.com/selenide/selenide/blob/master/src/main/java/com/codeborne/selenide/ElementsCollection.java">[src]</a>
-  <a target="_blank" href="/javadoc/current/com/codeborne/selenide/ElementsCollection.html">[javadoc]</a>
-</h3>
+A collection of all elements matching a locator. You usually get one from `$$`.
 
-This is the class that describes a collection of elements on the page, found by the locator. Usually the object of the ElementsCollection class can be acquired by the `$$` method. The class contains rather useful methods.
+#### Checks
 
-<h4>
-Assertions
-</h4>
+* `shouldBe`, e.g. `$$(".errors").shouldBe(empty)`
+* `shouldHave`, e.g. `$$("#mytable tbody tr").shouldHave(size(2))`
 
-*   <a href="/javadoc/current/com/codeborne/selenide/ElementsCollection.html#shouldBe(com.codeborne.selenide.CollectionCondition)">shouldBe</a>     - e.g. `$$(".errors").shouldBe(empty)`
-*   <a href="/javadoc/current/com/codeborne/selenide/ElementsCollection.html#shouldHave(com.codeborne.selenide.CollectionCondition)">shouldHave</a>     - e.g. `$$("#mytable tbody tr").shouldHave(size(2))`
+Collection checks wait too, until the condition (`size(2)`, `empty`, `texts("a", "b", "c")`) is met or `Configuration.timeout` runs out.
 
-Assertions also play role of explicit waits. They **wait** for condition (e.g. `size(2)`, `empty`, `texts("a", "b", "c"))` to be satisfied until timeout reached (the value of `Configuration.collectionsTimeout` that is set to 6000 ms by default).
+#### Getting state
 
-<h4>
-Methods to get statuses and attributes of elements collection
-</h4>
+* `size()`, `isEmpty()`
+* `texts()`: the visible texts of all elements, e.g. `["a", "", "c"]` for `<li>a</li><li hidden>b</li><li>c</li>`
 
-*   size()
-*   isEmpty()
-*   getTexts()  // returns the array of visible elements collection texts, e.g. for elements: `<li>a</li><li hidden>b</li><li>c</li>` will return the array `["a", "", "c"]`
+#### Picking elements
 
-<h4>
-Methods-selectors of specific collection elements
-</h4>
+* `filterBy(Condition)` returns only the elements that match the condition, e.g. `$$("#multirowTable tr").filterBy(text("Norris"))`
+* `excludeWith(Condition)` does the opposite, e.g. `$$("#multirowTable tr").excludeWith(text("Chuck"))`
+* `get(int)` returns the n-th element as a `SelenideElement`
+* `first()`, `last()`
+* `findBy(Condition)` returns the first element that matches the condition
 
-*   <a href="/javadoc/current/com/codeborne/selenide/ElementsCollection.html#filterBy(com.codeborne.selenide.Condition)">filterBy(Condition)</a> – returns collection (as ElementsCollection) with only those original collection elements that satisfies the condition, e.g. `$$("#multirowTable tr").filterBy(text("Norris"))`
-*   <a href="/javadoc/current/com/codeborne/selenide/ElementsCollection.html#excludeWith(com.codeborne.selenide.Condition)">excludeWith(Condition)</a>     – e.g. `$$("#multirowTable tr").excludeWith(text("Chuck"))`
-*   <a href="/javadoc/current/com/codeborne/selenide/ElementsCollection.html#get(int)">get(int)</a> - returns nth element (as `SelenideElement`); 
-*   <a href="/javadoc/current/com/codeborne/selenide/ElementsCollection.html#findBy(com.codeborne.selenide.Condition)">findBy(Condition)</a> - returns the first collection element (as `SelenideElement`) that satisfied the condition.
+### com.codeborne.selenide.CollectionCondition
 
-Look for more details in [Selenide gitbook](https://selenide.gitbooks.io/user-guide/content/en/selenide-api/elements-collection.html)
+[source](https://github.com/selenide/selenide/blob/main/src/main/java/com/codeborne/selenide/CollectionCondition.java) · [javadoc](https://selenide.org/javadoc/current/com/codeborne/selenide/CollectionCondition.html)
 
-<h3>com.codeborne.selenide.CollectionCondition
-  <a target="_blank" href="https://github.com/selenide/selenide/blob/master/src/main/java/com/codeborne/selenide/CollectionCondition.java">[src]</a>
-  <a target="_blank" href="/javadoc/current/com/codeborne/selenide/CollectionCondition.html">[javadoc]</a>
-</h3>
+Conditions for `ElementsCollection` checks. Import them statically, too.
 
-Collection conditions are used in the `shouldBe`/`shouldHave` constructs for the object of `ElementsCollection` class. It is recommended to import needed conditions statically in order to achieve all advantages of the readable code.
+* `empty`, e.g. `$$("#list li").shouldBe(empty)`
+* `size(int)`, e.g. `$$("#list li").shouldHave(size(10))`
+* `sizeGreaterThan(int)`, `sizeGreaterThanOrEqual(int)`, `sizeLessThan(int)`, `sizeLessThanOrEqual(int)`, `sizeNotEqual(int)`
+* `texts(String...)`: substrings, `exactTexts(String...)`: whole texts, `textsInAnyOrder(String...)`
+* `itemWithText(String)`, `allMatch(...)`, `anyMatch(...)`, `noneMatch(...)`, `attributes(...)`
 
-*   `empty   // e.g. $$("#list li").shouldBe(empty)`
-*   `size(int)    // e.g. $$("#list li").shouldHave(size(10))`
-*   `sizeGreaterThan(int)`
-*   `sizeGreaterThanOrEqual(int)`
-*   `sizeLessThan(int)`
-*   `sizeLessThanOrEqual(int)`
-*   `sizeNotEqual(int)`
-*   `texts(String... substrings)`
-*   `exactTexts(String... wholeTexts)`
+### com.codeborne.selenide.WebDriverRunner
 
-Look for more details in [Selenide gitbook](https://selenide.gitbooks.io/user-guide/content/en/selenide-api/collection-condition.html)
+[source](https://github.com/selenide/selenide/blob/main/statics/src/main/java/com/codeborne/selenide/WebDriverRunner.java) · [javadoc](https://selenide.org/javadoc/current/com/codeborne/selenide/WebDriverRunner.html)
 
-<h3>com.codeborne.selenide.WebDriverRunner
-  <a target="_blank" href="https://github.com/selenide/selenide/blob/master/statics/src/main/java/com/codeborne/selenide/WebDriverRunner.java">[src]</a>
-  <a target="_blank" href="/javadoc/current/com/codeborne/selenide/WebDriverRunner.html">[javadoc]</a>
-</h3>
+Browser management methods:
 
-This class defines some browser management methods:
+* `isChrome()`, `isFirefox()`, `isHeadless()`
+* `url()` returns the current URL
+* `source()` returns the HTML source of the current page
+* `getWebDriver()` returns the `WebDriver` instance (created by Selenide or set by you), so you always have the raw Selenium API at hand
+* `setWebDriver(WebDriver)` tells Selenide to use a driver you created yourself. From then on, closing it is your job (e.g. `getWebDriver().quit()`).
 
-*  isChrome()
-*  isFirefox()
-*  isHeadless()
-*  url() - returns current URL
-*  source() - returns source HTML code of current page
-*  getWebDriver() - returns the WebDriver instance (created by Selenide automatically or set up by the user), thus giving to the user the raw API to Selenium if needed
-*  setWebDriver(WebDriver) - tells Selenide to use driver created by the user. From this moment the user himself is responsible for closing the driver (e.g. by calling `getWebDriver().quit()`).
+### com.codeborne.selenide.Configuration
 
-Look for more details in [Selenide gitbook](https://selenide.gitbooks.io/user-guide/content/en/selenide-api/webdriver-runner.html)
+[source](https://github.com/selenide/selenide/blob/main/statics/src/main/java/com/codeborne/selenide/Configuration.java) · [javadoc](https://selenide.org/javadoc/current/com/codeborne/selenide/Configuration.html)
 
-<h3>com.codeborne.selenide.Configuration
-  <a target="_blank" href="https://github.com/selenide/selenide/blob/master/statics/src/main/java/com/codeborne/selenide/Configuration.java">[src]</a>
-  <a target="_blank" href="/javadoc/current/com/codeborne/selenide/Configuration.html">[javadoc]</a>
-</h3>
+Settings for your Selenide tests, for example:
 
-This class contains different configuration options to configure execution of Selenide-based tests, e.g.:
+* `timeout`: how long checks and actions wait, in milliseconds. 4000 by default; change it with e.g. `Configuration.timeout = 6000;`
+* `browser`: `"chrome"`, `"firefox"`, `"edge"`, `"safari"`
+* `headless`
+* `baseUrl`
+* `remote`: the URL of a Selenium Grid or a cloud provider
+* `reportsFolder`
+* …
 
-*  `timeout` - waiting timeout in milliseconds, that is used in explicit (`should`/`shouldNot`) and implicit waiting for `SelenideElement`; set to 4000 ms by default; can be changed for specific tests, e.g. `Configuration.timeout = 6000;`
-*  `browser` (e.g. `"chrome"`, `"ie"`, `"firefox"`)
-*  `baseUrl`
-*  `reportsFolder`
-* ...
-
-Additionally, it is possible to pass configuration options as system properties e.g. when configuration tests execution on CI servers (continuous integration), e.g. -Dselenide.baseUrl=http://staging-server.com/start
-
-Look for more details in [Selenide gitbook](https://selenide.gitbooks.io/user-guide/content/en/selenide-api/configuration.html)
-
-Stay tuned!
+Every setting can also be passed as a system property, which is handy on CI: `-Dselenide.baseUrl=https://staging-server.com/start`.
+Or put them in `src/test/resources/selenide.properties`. See the [FAQ]({{< ref "faq" >}}#settings) for details.

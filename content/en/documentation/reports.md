@@ -1,51 +1,37 @@
 ---
+title: Reports
+description: "You probably don't need fancy reports: Selenide's error messages already tell the whole story. If you still want them, there's a built-in text report and an Allure integration."
 url: documentation/reports.html
-
-title :
-header : Reports
-
-cssClass: docs
-headerText: >
-  <h4>Documentation</h4>
-  
-  Reports
+group: guide
+weight: 30
 ---
 
-{{< documentation-menu >}}
+* [YAGNI](#yagni)
+* [Text report](#text-report)
+* [Allure report](#allure-report)
 
-<br>
-
-#### [&gt; YAGNI](#yagni)
-#### [&gt; Text report](#text-report)
-#### [&gt; Allure report](#allure-report)
-
-<a name="yagni"></a>
 ## YAGNI
 
-First of all, please think twice: probably you don't need any specific reports.  
+First of all, think twice: you probably don't need any special reports.
 
-Both Gradle and Maven already generate good enough test report which includes all the errors.  
-When a test fails, Selenide already generates a detailed error message 
-(including [screenshot](/documentation/screenshots.html) and html of a page). 
-Typically, it's enough to understand why the test failed:
+Gradle and Maven already generate decent test reports with all the errors.
+When a test fails, Selenide already produces a detailed error message,
+including a [screenshot]({{< ref "screenshots" >}}) and the HTML of the page.
+Usually that's enough to understand why the test failed:
 
 ```
 Element should be hidden {#gameWin}
 Element: '<img class="gameOver" id="gameWin" src="img/thumbs-up.jpeg"></img>'
-
 Screenshot: file:/.../hangman/build/reports/tests/1510751914648.0.png
 Page source: file:/.../hangman/build/reports/tests/1510751914648.0.html
 Timeout: 4 s.
 ```
-  
-<br/>
 
-If you still want to get reports, we can suggest two options: "Text report" and "Allure report".  
+If you still want reports, there are two options: the text report and the Allure report.
 
-<a name="text-report"></a>
-## 1. Text report
+## Text report
 
-It's a simple report built in Selenide which shows all steps that were performed during the test:
+A simple report built into Selenide. It shows every step performed during the test:
 
 ```
 +----------------------+---------------------------------------------+--------+----------+
@@ -60,26 +46,46 @@ It's a simple report built in Selenide which shows all steps that were performed
 |By.name: message.text |set value(Hello world!)                      |PASSED  |69        |
 |#send-button          |click()                                      |PASSED  |1051      |
 |.alert-success        |should be(visible)                           |PASSED  |71        |
-+--------------------+-----------------------------------------------+--------+----------+
++----------------------+---------------------------------------------+--------+----------+
 ```
 
-It looks simple, but contains all the needed information.  
-To enable such a report, you need to 
-1. [Setup slf4j](https://github.com/selenide/selenide/wiki/slf4j) in your project (slf4j is de-facto a standard logging tool in Java world).
-2. Add extensions/rule/listener as shown below. 
+It looks simple, but it has all the information you need.
+To enable it:
 
-#### For JUnit 5:
+1. [Set up slf4j](https://github.com/selenide/selenide/wiki/slf4j) in your project (slf4j is the de-facto standard logging API in Java).
+2. Add the extension, listener or rule for your test framework:
+
+<div class="tabs setup-tabs">
+<div class="tabs-header">
+<a href="#tab-report-junit5" class="js_tabs_link tabs-link is-active">JUnit 5</a>
+<a href="#tab-report-testng" class="js_tabs_link tabs-link">TestNG</a>
+<a href="#tab-report-junit4" class="js_tabs_link tabs-link">JUnit 4</a>
+</div>
+<div id="tab-report-junit5" class="js_tabs_content tabs-content is-active">
 
 ```java
-  import com.codeborne.selenide.junit5.TextReportExtension;
+import com.codeborne.selenide.junit5.TextReportExtension;
 
-  @ExtendWith({TextReportExtension.class})
-  public class MyTest {
-    // ...
-  }
+@ExtendWith({TextReportExtension.class})
+public class MyTest {
+  // ...
+}
 ```
 
-#### For JUnit 4:
+</div>
+<div id="tab-report-testng" class="js_tabs_content tabs-content">
+
+```java
+import com.codeborne.selenide.testng.TextReport;
+
+@Listeners({TextReport.class})
+public class MyTest {
+  // ...
+}
+```
+
+</div>
+<div id="tab-report-junit4" class="js_tabs_content tabs-content">
 
 ```java
 import com.codeborne.selenide.junit.TextReport;
@@ -92,55 +98,40 @@ public class MyTest {
 }
 ```
 
-#### For TestNG:
+</div>
+</div>
+
+## Allure report
+
+QA engineers often want "beautiful" reports. They're for managers, they say.
+We're rather skeptical: managers rarely read them. Think twice before you spend time on beautifying reports.
+
+If you still insist, set up [Allure](https://allurereport.org/), a popular open-source reporting tool from [Qameta Software](https://qameta.io/).
+It has a built-in Selenide integration, and yes, its reports look really nice. :)
+
+1. Add the dependency `io.qameta.allure:allure-selenide` (the latest version) to your project.
+2. Add the listener at the beginning of your tests:
 
 ```java
-import com.codeborne.selenide.testng.TextReport;
+@BeforeAll
+static void setupAllureReports() {
+  SelenideLogger.addListener("AllureSelenide", new AllureSelenide());
 
-@Listeners({ TextReport.class})
-public class MyTest {
-  // ...
+  // or, for fine-tuning:
+  SelenideLogger.addListener("AllureSelenide", new AllureSelenide()
+      .screenshots(false)
+      .savePageSource(true)
+  );
 }
 ```
 
+See the sample project [Selenide + Allure](https://github.com/selenide-examples/selenide-allure-junit).
 
-<a name="allure-report"></a>
-## 2. Allure report
+<div class="setup-tip">
+<strong>Note:</strong> <code>SelenideLogger.addListener</code> must be called in the same thread as the test itself.
+Some test frameworks run <code>@BeforeAll</code> and <code>@Test</code> methods in different threads, and then your listener gets no events from the test.
+In that case, move the initialization to a <code>@BeforeEach</code> or even the <code>@Test</code> method.
+</div>
 
-QA engineers often want to generate "beautiful" reports. It's for managers, they say.  
-I am rather skeptical about those reports. I think managers don't really read those reports. Think twice before you 
-spend your time on "beautifying" reports.   
-
-If you still insist, you can setup Allure. It's a popular open-source reporting library from [Qameta Software](https://qameta.io/) company.  
-It has built-in integration with Selenide. And yes, its reports look really nice. :)
-
-You will need to
-1. Add dependency `io.qameta.allure:allure-selenide:2.21.0` (or higher) to your project.
-2. Add a line in the beginning of your tests:
-
-```java
-    @BeforeAll
-    static void setupAllureReports() {
-      SelenideLogger.addListener("AllureSelenide", new AllureSelenide());
-
-       // or for fine-tuning:
-      SelenideLogger.addListener("AllureSelenide", new AllureSelenide()
-           .screenshots(false)
-           .savePageSource(true)
-      );
-    }
-```
-
-See a sample project [Selenide+Allure](https://github.com/selenide-examples/selenide-allure-junit)
-
-NB! Method `SelenideLogger.addListener` should be called in the same thread as test itself.
-Some test frameworks might call `@BeforeAll` and `@Test` methods in different thread - in this case your listener will not get events from the test.
-In such cases you probably need to move the abovementioned initialization block to `@Before` or even `@Test` method.
-
-<br/>
-<br/>
-
-P.S. But please, PLEASE don't take BDD for nice reports! BDD is not intended for reports. 
-BDD is a _development_ process. BDD will only create more problems for you if you only apply it technically, without changing the process. 
-
-<br/>
+P.S. But please, PLEASE don't adopt BDD for the nice reports! BDD isn't meant for reports. It's a _development_ process.
+If you only apply it technically, without changing the process, it will just create more problems.

@@ -1,47 +1,37 @@
 ---
+title: Отчёты
+description: "Скорее всего, вам не нужны навороченные отчёты: сообщения об ошибках Selenide и так рассказывают всю историю. Если всё-таки хочется, есть встроенный текстовый отчёт и интеграция с Allure."
 url: documentation/reports.html
-title :
-header : Отчёты
-cssClass: docs
-headerText: >
-  <h4>Документация</h4>
-  
-  Отчёты
+group: guide
+weight: 30
 ---
-{{< documentation-menu >}}
 
-<br>
+* [YAGNI](#yagni)
+* [Текстовый отчёт](#text-report)
+* [Отчёт Allure](#allure-report)
 
-#### [&gt; YAGNI](#yagni)
-#### [&gt; Text report](#text-report)
-#### [&gt; Allure report](#allure-report)
-
-<a name="yagni"></a>
 ## YAGNI
 
-Для начала хочу предупредить, что возможно, вам вовсе не нужны никакие отчёты.  
+Для начала подумайте дважды: возможно, вам вовсе не нужны никакие особые отчёты.
 
-И Maven, и Gradle генерируют достаточно хороший отчёт о прохождении тестов, в который включены все ошибки.  
-При падении теста Селенид генерирует подробное сообщение об ошибке (включая [скриншот](/documentation/screenshots.html) и html страницы). 
+И Gradle, и Maven генерируют вполне хорошие отчёты о прохождении тестов, в которые включены все ошибки.
+При падении теста Selenide генерирует подробное сообщение об ошибке,
+включая [скриншот]({{< ref "screenshots" >}}) и HTML страницы.
 Как правило, этого достаточно, чтобы понять, почему тест упал:
 
 ```
 Element should be hidden {#gameWin}
 Element: '<img class="gameOver" id="gameWin" src="img/thumbs-up.jpeg"></img>'
-
 Screenshot: file:/.../hangman/build/reports/tests/1510751914648.0.png
 Page source: file:/.../hangman/build/reports/tests/1510751914648.0.html
 Timeout: 4 s.
 ```
-  
-<br/>
 
-Но если вы всё-таки очень хотите отчёты, можем предложить вам два варианта: "Text report" и "Allure report".  
+Но если вы всё-таки очень хотите отчёты, есть два варианта: текстовый отчёт и Allure.
 
-<a name="text-report"></a>
-## 1. Text report
+## Текстовый отчёт {#text-report}
 
-Это встроенный в Селенид отчёт, который в простом текстовом виде показывает все шаги, сделанные в ходе теста:
+Простой отчёт, встроенный в Selenide. Он показывает все шаги, сделанные в ходе теста:
 
 ```
 +----------------------+---------------------------------------------+--------+----------+
@@ -56,26 +46,46 @@ Timeout: 4 s.
 |By.name: message.text |set value(Hello world!)                      |PASSED  |69        |
 |#send-button          |click()                                      |PASSED  |1051      |
 |.alert-success        |should be(visible)                           |PASSED  |71        |
-+--------------------+-----------------------------------------------+--------+----------+
++----------------------+---------------------------------------------+--------+----------+
 ```
 
-Выглядит просто, но он содержит всю необходимую информацию.  
-Чтобы включить такой отчёт, нужно 
-1. [Настроить в своём проекте slf4j](https://github.com/selenide/selenide/wiki/slf4j) (де-факто стандартный инструмент логирования в Java).
-2. Добавить экстенш/рул/листенер, как показано ниже. 
+Выглядит просто, но содержит всю необходимую информацию.
+Чтобы включить такой отчёт:
 
-#### Для JUnit 5:
+1. [Настройте в своём проекте slf4j](https://github.com/selenide/selenide/wiki/slf4j) (де-факто стандартный API логирования в Java).
+2. Добавьте экстеншен, листенер или рул для вашего тестового фреймворка:
+
+<div class="tabs setup-tabs">
+<div class="tabs-header">
+<a href="#tab-report-junit5" class="js_tabs_link tabs-link is-active">JUnit 5</a>
+<a href="#tab-report-testng" class="js_tabs_link tabs-link">TestNG</a>
+<a href="#tab-report-junit4" class="js_tabs_link tabs-link">JUnit 4</a>
+</div>
+<div id="tab-report-junit5" class="js_tabs_content tabs-content is-active">
 
 ```java
-  import com.codeborne.selenide.junit5.TextReportExtension;
+import com.codeborne.selenide.junit5.TextReportExtension;
 
-  @ExtendWith({TextReportExtension.class})
-  public class MyTest {
-    // ...
-  }
+@ExtendWith({TextReportExtension.class})
+public class MyTest {
+  // ...
+}
 ```
 
-#### Для JUnit 4:
+</div>
+<div id="tab-report-testng" class="js_tabs_content tabs-content">
+
+```java
+import com.codeborne.selenide.testng.TextReport;
+
+@Listeners({TextReport.class})
+public class MyTest {
+  // ...
+}
+```
+
+</div>
+<div id="tab-report-junit4" class="js_tabs_content tabs-content">
 
 ```java
 import com.codeborne.selenide.junit.TextReport;
@@ -88,56 +98,40 @@ public class MyTest {
 }
 ```
 
-#### Для TestNG:
+</div>
+</div>
+
+## Отчёт Allure {#allure-report}
+
+Часто автоматизаторы зачем-то хотят «красивые» отчёты. Говорят, для менеджмента.
+Мы настроены скептически: менеджмент эти отчёты почти не читает. Подумайте дважды, прежде чем тратить время на украшательство отчётов.
+
+Но если вы всё-таки настаиваете, настройте [Allure](https://allurereport.org/) — популярный бесплатный инструмент для отчётов от компании [Qameta Software](https://qameta.io/).
+У него есть встроенная интеграция с Selenide, и да, отчёты у него действительно красивые. :)
+
+1. Добавьте в проект зависимость `io.qameta.allure:allure-selenide` (последней версии).
+2. Добавьте листенер в начале тестов:
 
 ```java
-import com.codeborne.selenide.testng.TextReport;
+@BeforeAll
+static void setupAllureReports() {
+  SelenideLogger.addListener("AllureSelenide", new AllureSelenide());
 
-@Listeners({ TextReport.class})
-public class MyTest {
-  // ...
+  // либо для тонкой настройки:
+  SelenideLogger.addListener("AllureSelenide", new AllureSelenide()
+      .screenshots(false)
+      .savePageSource(true)
+  );
 }
 ```
 
+См. пример проекта [Selenide + Allure](https://github.com/selenide-examples/selenide-allure-junit).
 
-<a name="allure-report"></a>
-## 2. Allure report
+<div class="setup-tip">
+<strong>NB!</strong> Метод <code>SelenideLogger.addListener</code> должен быть вызван в том же потоке, что и сам тест.
+Некоторые тестовые фреймворки вызывают методы <code>@BeforeAll</code> и <code>@Test</code> в разных потоках, и тогда ваш листенер не получит событий из теста.
+В таком случае перенесите инициализацию в метод <code>@BeforeEach</code> или даже <code>@Test</code>.
+</div>
 
-Часто автоматизаторы зачем-то хотят генерировать "красивые" отчёты. Говорят, для менеджмента. Хотя я уверен, что 
-это лишнее, и менеджмент эти отчёты не читает.  
-
-Но если вы всё-таки очень хотите "красивые" отчёты, можете настроить Allure. Это популярная бесплатная библиотека от 
-компании [Qameta Software](https://qameta.io/), которая имеет встроенную интеграцию с Селенидом. И да, она генерирует действительно 
-красивые отчёты.
-
-Для этого вам нужно:
-1. Добавить в проект зависимость `io.qameta.allure:allure-selenide:2.21.0` (или выше).
-2. Добавить одну строчку в начале тестов:
-
-```java
-    @BeforeAll
-    static void setupAllureReports() {
-      SelenideLogger.addListener("AllureSelenide", new AllureSelenide());
-
-       // либо для тонкой настройки:
-      SelenideLogger.addListener("AllureSelenide", new AllureSelenide()
-           .screenshots(false)
-           .savePageSource(true)
-      );
-    }
-```
-
-См. пример проекта [Selenide+Allure](https://github.com/selenide-examples/selenide-allure-junit)
-
-NB! Метод `SelenideLogger.addListener` должен быть вызван в том же потоке, в котором и сам тест. 
-Некоторые тестовые фреймворки могут вызывать методы `@BeforeAll` и `@Test` в разных потоках - тогда ваш листенер не будет ловить события из теста.
-В таких случаях, возможно, стоит перенести вышеуказанный блок в метод `@Before` или даже `@Test`.
-
-<br/>
-<br/>
-
-P.S. Умоляю, только не берите BDD ради красивых отчётов! 
-[BDD вообще не для этого](https://www.youtube.com/watch?v=JnoZbbYZeeI&ab_channel=MikalaiAlimenkou). 
-Только огребёте новых проблем, а свою не решите. 
-
-<br/>
+P.S. Умоляю, только не берите BDD ради красивых отчётов! BDD вообще не для этого. Это процесс _разработки_.
+Если внедрить его только технически, не меняя процесс, вы лишь огребёте новых проблем.

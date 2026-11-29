@@ -1,12 +1,10 @@
 ---
-title: "What users say"
-header: "What users say"
-cssClass: quotes
+title: "What people say"
+eyebrow: "Users"
+description: "What developers and QA engineers say about Selenide."
 url: quotes.html
-headerText: ""
+layout: prose
 ---
-
-<br>
 
 <blockquote>
     <p>
@@ -26,7 +24,6 @@ headerText: ""
     </p>
     Hima Bindu Peteti, Senior SDET at Fannie Mae<br/>
     a former developer who moved to test automation to focus on her passion.
-
     <br>
     [<a href="https://www.meetup.com/NOVA-Software-Quality-Engineering-and-Automation-Meetup/events/254691657/">source</a>]
 </blockquote>

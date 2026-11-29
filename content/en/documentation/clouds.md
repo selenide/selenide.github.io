@@ -1,221 +1,184 @@
 ---
+title: Clouds & grids
+header: Running browsers in clouds and grids
+description: "Selenium Grid, Testcontainers, TestMu AI, BrowserStack, Sauce Labs, Moon, Selenoid: switching to a remote browser takes one setting."
 url: documentation/clouds.html
-
-title :
-header : Clouds
-
-cssClass: docs
-headerText: >
-  <h4>Documentation</h4>
-
-  Clouds
+group: guide
+weight: 40
 ---
 
-{{< documentation-menu >}}
+* [Selenium Grid](#selenium-grid)
+* [Testcontainers](#testcontainers)
+* [TestMu AI (ex. LambdaTest)](#testmu-ai)
+* [BrowserStack](#browserstack)
+* [Sauce Labs](#sauce-labs)
+* [Moon](#moon)
+* [Selenoid](#selenoid)
+* [Other cloud providers](#other)
 
-<br>
+The easiest, fastest and most reliable way is to run the browser on the same machine as the test (a "local" run),
+or in a Docker container on the same machine.
 
-#### [&gt; Selenium Grid](#selenium-grid)
-#### [&gt; TestContainers](#testcontainers)
-#### [&gt; TestMu AI (ex. LambdaTest)](#testmu-ai)
-#### [&gt; BrowserStack](#browserstack)
-#### [&gt; Saucelabs](#saucelabs)
-#### [&gt; Moon](#moon)
-#### [&gt; Selenoid](#selenoid)
-#### [&gt; Other cloud providers](#other)
+But people don't always look for easy ways. Sometimes they want to run browsers in the cloud.
+In theory, that gives you some advantages: virtually unlimited scaling and many versions of many browsers.
+It also brings difficulties and limitations, of course.
 
-<br>
-<br>
-
-The easiest, fastest and most reliable way is to launch a browser on the same machine with the test (the so-called “local” launch).
-Or maybe in a Docker container on the same machine.
-
-But people are not looking for simple ways. Sometimes they want to run the browser in the clouds.
-In theory, this can give you some advantages: infinite scaling and running different versions of different browsers.
-But of course, there are also difficulties and limitations. 
-
-Selenide allows you to do this quite easily.
-To run a browser remotely, you need to use setting `remote`:
+Selenide makes it easy either way. To run a browser remotely, use the `remote` setting:
 
 ```java
 Configuration.remote = "https://your-cloud-provider.com/wd/hub";
 ```
 
-<a name="selenium-grid"></a>
-## Selenium Grid
+## Selenium Grid {#selenium-grid}
 
 Written in Java by the Selenium team.
 
-### How to use:
+How to use:
+
 ```xml
 <dependency>
   <groupId>com.codeborne</groupId>
   <artifactId>selenide-grid</artifactId>
-  <version>{{< selenide-version >}}</version>
+  <version>{{< param "current_version" >}}</version>
 </dependency>
 ```
 
-### Pros
-* Works without docker. Supports all browsers (that have webdriver) of any versions.
-* Scalable: you can run multiple nodes on different OSs with browsers of different versions.
-* You can run it on your own servers and locally.
+Pros:
+* Works without Docker. Supports all browsers (that have a WebDriver) of any version.
+* Scalable: you can run many nodes on different operating systems, with different browser versions.
+* You can run it on your own servers or locally.
 
-### Cons
-* Does not support operations with clipboard
+Cons:
+* Doesn't support clipboard operations.
 
+## Testcontainers {#testcontainers}
 
-<a name="testcontainers"></a>
-## TestContainers
-
-Allows running a browser in a docker container with just one annotation. 
+Runs a browser in a Docker container with just one annotation.
 
 A working example: [selenide-examples/testcontainers](https://github.com/selenide-examples/testcontainers/).
 
 Pros:
-1. Allows running different browser versions
-2. Can save video from test running (and many other features of TestContainers)
-3. Most Selenide features still work (screenshots, proxy, CDP etc.)
+1. Runs different browser versions.
+2. Can record video of the test run (plus many other Testcontainers features).
+3. Most Selenide features still work: screenshots, proxy, CDP etc.
 
 Cons:
-1. Some Selenide features may not work (e.g. clipboard)
-2. Only those browsers are supported that are capable of running in Docker (Internet Explorer is definitely not, not sure about Safari)
+1. Some Selenide features may not work (e.g. clipboard).
+2. Only browsers that can run in Docker are supported (Safari can't).
 
-<br>
+## TestMu AI (ex. LambdaTest) {#testmu-ai}
 
-<a name="testmu-ai"></a>
-## TestMu AI (ex. LambdaTest)
-
-A working example: [selenide-examples/selenide-lambdatest](https://github.com/selenide-examples/selenide-lambdatest).  
+A working example: [selenide-examples/selenide-lambdatest](https://github.com/selenide-examples/selenide-lambdatest).
 Website: [testmu.ai](https://www.testmu.ai/blog/selenium-testing-with-selenide-using-intellij-maven/?utm_source=selenide&utm_medium=partnered).
 
-This is a working example of Selenide tests that run the browser on TestMu AI (ex. LambdaTest) servers.
-As you can see, the settings there are minimal:
+Selenide tests that run the browser on TestMu AI servers. As you can see, the setup is minimal:
 
 ```java
-  Configuration.remote = "https://hub.lambdatest.com/wd/hub";
-  Configuration.browserCapabilities.setCapability("LT:Options", Map.of(
-    "user", "unclebob",
-    "accessKey", "0123456789001234567890"
+Configuration.remote = "https://hub.lambdatest.com/wd/hub";
+Configuration.browserCapabilities.setCapability("LT:Options", Map.of(
+  "user", "unclebob",
+  "accessKey", "0123456789001234567890"
 ));
 ```
 
 Pros:
-1. Allows running different browser versions
+1. Runs different browser versions.
 
 Cons:
-1. Some Selenide features may not work (e.g. clipboard, proxy, download to folder)
+1. Some Selenide features may not work (e.g. clipboard, proxy, downloading to a folder).
 
-<br> 
+## BrowserStack {#browserstack}
 
-<a name="browserstack"></a>
-## BrowserStack
+A working example: [selenide-examples/selenide-browserstack](https://github.com/selenide-examples/selenide-browserstack).
+Website: [browserstack.com](https://www.browserstack.com/?utm_source=selenide&utm_medium=partnered).
 
-A working example: [selenide-examples/selenide-browserstack](https://github.com/selenide-examples/selenide-browserstack).  
-Website: [BrowserStack.com](https://www.browserstack.com/?utm_source=selenide&utm_medium=partnered)
-
-This is a working example of Selenide tests that run the browser on BrowserStack servers.
-As you can see, the settings there are minimal:
+Selenide tests that run the browser on BrowserStack servers. Again, the setup is minimal:
 
 ```java
-  Configuration.remote = "https://hub-cloud.browserstack.com/wd/hub";
-  Configuration.browserCapabilities.setCapability("bstack:options", Map.of(
-    "userName", "unclebob",
-    "accessKey", "0123456789001234567890"
-  ));
+Configuration.remote = "https://hub-cloud.browserstack.com/wd/hub";
+Configuration.browserCapabilities.setCapability("bstack:options", Map.of(
+  "userName", "unclebob",
+  "accessKey", "0123456789001234567890"
+));
 ```
 
 Pros:
-1. Allows running different browser versions
+1. Runs different browser versions.
 
 Cons:
-1. Some Selenide features may not work (e.g. clipboard, proxy, download to folder)
+1. Some Selenide features may not work (e.g. clipboard, proxy, downloading to a folder).
 
-<br> 
+## Sauce Labs {#sauce-labs}
 
-<a name="saucelabs"></a>
-## Saucelabs
+Sauce Labs also runs browsers and mobile apps on its servers.
 
-Saucelabs company also allows running browsers and mobile apps on their servers. 
-
-A working example: [selenide-examples/selenide-saucelabs](https://github.com/selenide-examples/selenide-saucelabs).  
-Website: [saucelabs.com](https://saucelabs.com/)
-
+A working example: [selenide-examples/selenide-saucelabs](https://github.com/selenide-examples/selenide-saucelabs).
+Website: [saucelabs.com](https://saucelabs.com/).
 
 Pros:
-1. Allows running different browser versions
+1. Runs different browser versions.
 
 Cons:
-1. Some Selenide features may not work (e.g. clipboard, proxy)
+1. Some Selenide features may not work (e.g. clipboard, proxy).
 
-<br>
+## Moon {#moon}
 
-<a name="moon"></a>
-## Moon
+Like Selenium Grid, but in Docker (Kubernetes). It's written in Go, so it's fast and uses little memory.
 
-Like Selenium Grid, but in docker. And it's written in Go, so it's fast and uses little memory. 
+How to use:
 
-### How to use:
 ```xml
 <dependency>
   <groupId>com.codeborne</groupId>
   <artifactId>selenide-moon</artifactId>
-  <version>{{< selenide-version >}}</version>
+  <version>{{< param "current_version" >}}</version>
 </dependency>
 ```
 
-* Sources: [on github](https://github.com/selenide/selenide/tree/main/modules/moon).
-* Working example: [on github](https://github.com/selenide/selenide/tree/main/modules/moon/src/test/java/it/moon)
+* [Sources on GitHub](https://github.com/selenide/selenide/tree/main/modules/moon)
+* [A working example](https://github.com/selenide/selenide/tree/main/modules/moon/src/test/java/it/moon)
 
-### Pros:
-1. Directly supported by Selenide 
-2. Supports some Selenide features (that may not work in other clouds): clipboard, downloading files.
-3. Allows running different browser versions
-4. Can save video from running tests
+Pros:
+1. Directly supported by Selenide.
+2. Supports Selenide features that may not work in other clouds: clipboard, downloading files.
+3. Runs different browser versions.
+4. Can record video of the test run.
 
-### Cons:
-1. Only those browsers are supported that are capable of running in Docker (Internet Explorer is definitely not, not sure about Safari)
+Cons:
+1. Only browsers that can run in Docker are supported (Safari can't).
 
-<br>
+## Selenoid {#selenoid}
 
-<a name="selenoid"></a>
-## Selenoid
+Like Selenium Grid, but in Docker. It's written in Go, so it's fast and uses little memory.
 
-Like Selenium Grid, but in docker. And it's written in Go, so it's fast and uses little memory. 
+How to use:
 
-### How to use:
 ```xml
 <dependency>
   <groupId>com.codeborne</groupId>
   <artifactId>selenide-selenoid</artifactId>
-  <version>{{< selenide-version >}}</version>
+  <version>{{< param "current_version" >}}</version>
 </dependency>
 ```
 
-* Sources: [on github](https://github.com/selenide/selenide/tree/main/modules/selenoid).
-* Working example: [on github](https://github.com/selenide/selenide/tree/main/modules/selenoid/src/test/java/it/selenoid)
+* [Sources on GitHub](https://github.com/selenide/selenide/tree/main/modules/selenoid)
+* [A working example](https://github.com/selenide/selenide/tree/main/modules/selenoid/src/test/java/it/selenoid)
 
+Pros:
+1. Directly supported by Selenide.
+2. Supports Selenide features that may not work in other clouds: clipboard, downloading files.
+3. Runs different browser versions.
+4. Can record video of the test run.
 
-### Pros:
-1. Directly supported by Selenide
-2. Supports some Selenide features (that may not work in other clouds): clipboard, downloading files.
-3. Allows running different browser versions
-4. Can save video from running tests
+Cons:
+1. Only browsers that can run in Docker are supported (Safari can't).
 
-### Cons:
-1. Only those browsers are supported that are capable of running in Docker (Internet Explorer is definitely not, not sure about Safari)
+## Other cloud providers {#other}
 
-<br>
+In theory, other cloud providers should integrate just as easily.
 
-<a name="other"></a>
-## Other cloud providers
+Which providers have you tried? Pros, cons, pitfalls?
+Tell us and [share the code](https://github.com/selenide/selenide/discussions).
 
-In theory, other cloud providers should integrate just as easily. 
-
-What other providers have you tried? Pros, cons, pitfalls?
-Tell us, share the code. 
-
-And the most important, _was it worth it_?
-Tell us, what kind of problems does remote browser run solve, why was it worth sacrificing speed, convenience and some features?
-
-<br/>
-<br/>
+And most importantly: _was it worth it_?
+Tell us what problems running browsers remotely solves for you, and why it was worth giving up speed, convenience and some features.

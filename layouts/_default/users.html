@@ -1,99 +1,63 @@
 {{ define "main" }}
-
-{{ partial "donate.html" . }}
-
-<div class="short {{ .Params.cssClass }}">
-  <div class="wrapper-color-content">
-    <h3>{{ .Title }}</h3>
-    {{ .Params.headerText | safeHTML }}
-  </div>
+<div class="hero hero-page hero-docs">
+<div class="container">
+<p class="eyebrow eyebrow-light">{{ T "users_eyebrow" }}</p>
+<h1 class="hero-header">{{ .Params.header | default .Title }}</h1>
+{{- with .Description }}<p class="hero-lead">{{ . }}</p>{{ end }}
+</div>
 </div>
 
-<br/>
+{{- $users := index hugo.Data.users site.Language.Lang }}
+<div class="users">
+<nav class="chip-nav users-filter" id="user-tags">
+<a href="#all" data-tag="all" class="is-active">{{ T "users_all" }} <span>{{ len $users }}</span></a>
+{{- range hugo.Data.user_tags }}
+<a href="#{{ . }}" data-tag="{{ . }}">{{ . }}</a>
+{{- end }}
+</nav>
 
-<div class="wrapper">
-  <div id="user-tags">
-    <a href="#all" class="reset-filter">all</a>
-    {{ range hugo.Data.user_tags }}
-      | <a href="#{{ . }}" class="tag">{{ . }}</a>
-    {{ end }}
-  </div>
+<div class="users-grid" id="selenide-users">
+{{- range $users }}
+<div id="{{ .id }}" class="user-card" data-tags="{{ delimit .tags " " }}">
+<a class="user-logo" href="{{ .link }}"><img src="/images/{{ .logo }}" alt="{{ .name }}" loading="lazy"></a>
+<div class="user-text">
+<a class="user-name" href="{{ .link }}">{{ .name }}</a>
+<p>{{ .description | safeHTML }}</p>
+<div class="user-tags">{{ range .tags }}<a href="#{{ . }}" data-tag="{{ . }}">{{ . }}</a>{{ end }}</div>
+</div>
+</div>
+{{- end }}
+</div>
 </div>
 
-<div class="wrapper-content" id="selenide-users">
-
-  <section>
-
-    {{ range index hugo.Data.users .Site.Language.Lang }}
-      {{ if ne .name "" }}
-        <div id="{{ .id }}" class="user hidden {{ range .tags }} {{ . }}{{ end }}">
-          <div class="row">
-            <div class="user-logo">
-              <a href="{{ .link }}" target="_blank" class="external-link">
-                <img data-src="/images/{{ .logo }}" alt="{{ .name }}" {{ with .logoWidth }}width="{{ . }}"{{ end }}/>
-              </a>
-            </div>
-            <div class="user-description">
-              <a href="{{ .link }}" target="_blank" class="external-link">{{ .name }}</a> - {{ .description | safeHTML }}
-              <div class="user-tags">
-                {{ range .tags }} <a class="tag" href="#{{ . }}">{{ . }}</a> {{ end }}
-              </div>
-            </div>
-          </div>
-          <hr class="divider"/>
-        </div>
-      {{ end }}
-    {{ end }}
-
-  </section>
+<div class="cta-band full-width" id="contact">
+<div class="container">
+<div class="row middle-xs">
+<div class="col-xs-12 col-md-7">
+<h2 class="text-white mb-1">{{ T "users_tell_us_title" }}</h2>
+<p class="cta-sub">{{ T "users_want_logo" }} {{ T "users_really_want" }}</p>
+</div>
+<div class="col-xs-12 col-md-5 text-md-right">
+<a href="https://github.com/selenide/selenide/discussions" class="button button-mobile-wide">GitHub Discussions</a>
+<a href="{{ if eq site.Language.Lang "ru" }}{{ site.Params.telegram_ru }}{{ else }}{{ site.Params.telegram_en }}{{ end }}" class="button button-ghost button-mobile-wide">Telegram</a>
+</div>
+</div>
+</div>
 </div>
 
-<div class="vspace"></div>
-
-<a name="contact"></a>
-
-<div class="short howto">
-  <div class="wrapper-color-content">
-    <h3>{{ T "users_tell_us_title" }}</h3>
-    <h4>{{ T "users_share_experience" }}</h4>
-  </div>
-</div>
-
-<div class="wrapper-content center">
-  <section>
-    <br/>
-    <div>{{ T "users_want_logo_pre" }} <a href="mailto:andrei.solntsev@gmail.com">{{ T "users_email_us" }}</a></div>
-    <div>{{ T "users_really_want" }}</div>
-    <br/>
-    <div>{{ T "users_ask_feedback" }}</div>
-  </section>
-</div>
-
-<div class="quicklinks">
-  <div class="wrapper-color-content">
-    <ul class="gray-boxes">
-      <li>
-        <a href="mailto:selenide@googlegroups.com" target="_blank">
-          <span class="ql"><h3>{{ T "users_ask" }}</h3> <strong><h4>{{ T "users_people" }}</h4></strong></span>
-        </a>
-      </li>
-      <li>
-        <a href="{{ T "users_ggroup_url" }}" target="_blank" title="{{ T "users_ggroup_title" }}">
-          <span class="ql"><h3>{{ T "users_read" }}</h3> <strong><h4>{{ T "users_ggroup" }}</h4></strong></span>
-        </a>
-      </li>
-      <li>
-        <a href="mailto:andrei.solntsev@gmail.com" target="_blank">
-          <span class="ql"><h3>{{ T "users_email" }}</h3> <strong><h4>{{ T "users_me" }}</h4></strong></span>
-        </a>
-      </li>
-      <li>
-        <a href="https://twitter.com/selenide" target="_blank" title="Twitter #selenide">
-          <span class="ql"><h3>{{ T "users_write_to" }}</h3> <h4>{{ T "users_twitter" }}</h4></span>
-        </a>
-      </li>
-    </ul>
-  </div>
-</div>
-
+<script>
+(function () {
+  const cards = document.querySelectorAll('#selenide-users .user-card');
+  const chips = document.querySelectorAll('#user-tags a');
+  function filter() {
+    const tag = decodeURIComponent(location.hash.slice(1)) || 'all';
+    const isTag = tag === 'all' || Array.from(chips).some(c => c.dataset.tag === tag);
+    if (!isTag) return; // a hash pointing to a single company: leave the grid alone
+    cards.forEach(c => { c.hidden = tag !== 'all' && !c.dataset.tags.split(' ').includes(tag); });
+    chips.forEach(c => c.classList.toggle('is-active', c.dataset.tag === tag));
+  }
+  window.addEventListener('hashchange', filter);
+  filter();
+})();
+</script>
 {{ end }}

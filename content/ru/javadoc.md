@@ -1,8 +1,6 @@
 ---
-title: "javadoc"
-header: "javadoc"
+title: Javadoc
 url: javadoc.html
-layout: javadoc
+layout: redirect
+target: https://selenide.org/javadoc/current/
 ---
-
-<iframe src="/javadoc/current/" style="width: 100%" height="600px" seamless="true"></iframe>

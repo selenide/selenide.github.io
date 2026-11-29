@@ -1,5 +1,9 @@
 name: Deploy Hugo site to Pages
 
+# One Hugo build (multihost mode, see hugo-production.toml) produces both sites:
+#   public/en -> https://selenide.org     (GitHub Pages of this repo)
+#   public/ru -> https://ru.selenide.org  (gh-pages branch of selenide/selenide-ru)
+
 on:
   push:
     branches: ["master"]
@@ -19,75 +23,43 @@ defaults:
     shell: bash
 
 jobs:
-  build-en:
+  build:
     runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.170.1
     steps:
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: '0.160.1'
-          extended: true
+      - name: Install Hugo CLI
+        run: |
+          curl -sSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb" \
+            -o ${{ runner.temp }}/hugo.deb
+          sudo dpkg -i ${{ runner.temp }}/hugo.deb
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v5
-      - name: Build EN site
+        uses: actions/configure-pages@v6
+      - name: Build both sites
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
           TZ: America/New_York
         run: |
-          hugo --minify \
-            --config hugo.toml,hugo-en.toml \
-            --baseURL "${{ steps.pages.outputs.base_url }}/" \
-            --destination public
-          # Preserve /rss URL (without .xml extension)
-          cp public/rss.xml public/rss
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+          hugo --minify --config hugo.toml,hugo-production.toml --destination public
+          # Preserve the old extension-less URLs /rss and /sitemap
+          for lang in en ru; do
+            cp public/$lang/rss.xml public/$lang/rss
+            cp public/$lang/sitemap.xml public/$lang/sitemap
+          done
+      - name: Upload EN site
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: ./public
-
-  deploy-en:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build-en
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-
-  build-and-deploy-ru:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: '0.160.1'
-          extended: true
-      - name: Checkout
-        uses: actions/checkout@v6
-      - name: Build RU site
-        env:
-          HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
-          HUGO_ENVIRONMENT: production
-          TZ: America/New_York
-        run: |
-          hugo --minify \
-            --config hugo.toml,hugo-ru.toml \
-            --destination public-ru
-          # Preserve /rss URL (without .xml extension)
-          cp public-ru/rss.xml public-ru/rss
-      - name: Deploy to ru.selenide.org
+          path: ./public/en
+      - name: Deploy RU site to ru.selenide.org
         uses: peaceiris/actions-gh-pages@v4
         with:
           personal_token: ${{ secrets.RU_SELENIDE_ORG_DEPLOY_TOKEN }}
           external_repository: selenide/selenide-ru
           publish_branch: gh-pages
-          publish_dir: ./public-ru
+          publish_dir: ./public/ru
           cname: ru.selenide.org
       - name: Re-assert Pages custom domain
         run: |
@@ -97,3 +69,14 @@ jobs:
             -H "X-GitHub-Api-Version: 2022-11-28" \
             https://api.github.com/repos/selenide/selenide-ru/pages \
             -d '{"cname":"ru.selenide.org","https_enforced":true}'
+
+  deploy-en:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

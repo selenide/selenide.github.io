@@ -1,86 +1,182 @@
 ---
-title: "Quick Start"
-header: "Quick Start"
-cssClass: howto
 url: quick-start.html
-headerText: >
-  <h4>It's extremely easy to start using Selenide. Definitely not a rocket science.</h4>
-  Just add Selenide dependency to your project, and you are done.<br/>
-  Here is the quick start guide to get you started.
+title: Quick Start
+description: "Write and run your first Selenide UI test in Java in five minutes: add one dependency, write four lines, run with Gradle, Maven or your IDE."
+menu:
+  main:
+    weight: 2
 ---
 
-<a class="video right" href="https://vimeo.com/107647158">
-  How to write UI test in 10 minutes
-</a>
+<div class="hero hero-page">
+<div class="container">
+<p class="eyebrow eyebrow-light">Quick Start</p>
+<h1 class="hero-header">Your first green test<br><span class="hero-header-accent">in five minutes.</span></h1>
+<p class="hero-lead">
+One dependency. Four lines of code. No driver binaries to download, no browser to start or stop, no waits to tune.
+If you can write a unit test, you can write a Selenide test.
+</p>
+<p class="agent-list">You need Java 17+ and a browser: Chrome, Firefox, Edge or Safari.</p>
+<p class="mt-2"><a class="link-arrow link-arrow-light" href="https://vimeo.com/107647158">&#9654;&nbsp;Prefer video? Watch "How to write a UI test in 10 minutes"</a></p>
+</div>
+</div>
 
-### For Maven users:
+<section class="section qs">
 
-Add these lines to file pom.xml:
+<div class="qs-step">
+<div class="qs-num">1</div>
+<div class="qs-body">
+<h2>Add Selenide to your project</h2>
+<p>Selenide works alongside the test framework you already use: JUnit, TestNG, Cucumber or anything else.</p>
 
-```xml
-<dependency>
-    <groupId>com.codeborne</groupId>
-    <artifactId>selenide</artifactId>
-    <version>{{< selenide-version >}}</version>
-    <scope>test</scope>
-</dependency>
+<div class="tabs setup-tabs">
+<div class="tabs-header">
+<a href="#tab-gradle-kts" class="js_tabs_link tabs-link is-active">Gradle (Kotlin)</a>
+<a href="#tab-gradle" class="js_tabs_link tabs-link">Gradle (Groovy)</a>
+<a href="#tab-maven" class="js_tabs_link tabs-link">Maven</a>
+</div>
+<div id="tab-gradle-kts" class="js_tabs_content tabs-content is-active">
+
+```kotlin
+dependencies {
+  testImplementation("com.codeborne:selenide:{{< param "current_version" >}}")
+}
 ```
 
-### For Gradle users:
-
-Add these lines to file build.gradle:
+</div>
+<div id="tab-gradle" class="js_tabs_content tabs-content">
 
 ```groovy
 dependencies {
-  testImplementation 'com.codeborne:selenide:{{< selenide-version >}}'
+  testImplementation 'com.codeborne:selenide:{{< param "current_version" >}}'
 }
 ```
 
-## Start writing test
+</div>
+<div id="tab-maven" class="js_tabs_content tabs-content">
 
-So easy! No more boring routines, we can start.
-
-Import required classes:
-
-```java
-import static com.codeborne.selenide.Selenide.*;
-import static com.codeborne.selenide.Condition.*;
+```xml
+<dependency>
+  <groupId>com.codeborne</groupId>
+  <artifactId>selenide</artifactId>
+  <version>{{< param "current_version" >}}</version>
+  <scope>test</scope>
+</dependency>
 ```
 
-and write test:
+</div>
+</div>
+
+<p class="qs-note">Starting from scratch? Clone the ready-made <a href="https://github.com/selenide/selenide-gradle-template">Gradle template</a> or use the <a href="https://github.com/selenide/selenide-junit5-archetype">Maven archetype</a>.</p>
+</div>
+</div>
+
+<div class="qs-step">
+<div class="qs-num">2</div>
+<div class="qs-body">
+<h2>Write a test</h2>
+<p>This one logs into a real demo site, so you can run it as is:</p>
 
 ```java
-@Test
-public void userCanLoginByUsername() {
-  open("/login");
-  $(By.name("user.name")).setValue("johny");
-  $("#submit").click();
-  $(".loading_progress").should(disappear); // Waits until element disappears
-  $("#username").shouldHave(text("Hello, Johny!")); // Waits until element gets text
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+
+class LoginTest {
+  @Test
+  void userCanLogin() {
+    open("https://the-internet.herokuapp.com/login");
+    $("#username").setValue("tomsmith");
+    $("#password").setValue("SuperSecretPassword!").pressEnter();
+    $("#flash").shouldHave(text("You logged into a secure area!"));
+  }
 }
 ```
 
-Ready!
+<p>That's the whole thing. <code>open</code> starts the browser, <code>$</code> finds an element, and <code>shouldHave</code> waits until the text appears.</p>
+</div>
+</div>
 
-You can choose any testing framework you prefer: JUnit, TestNG, Cucumber, ScalaTest, JBehave - whatever.
+<div class="qs-step">
+<div class="qs-num">3</div>
+<div class="qs-body">
+<h2>Run it</h2>
+<p>Run it from your IDE, or from the command line:</p>
 
-Run as a usual tests. You can run from IDE, or as an ANT script, or "mvn test". You don't need to change anything in your process.
+```bash
+./gradlew test      # or: mvn test
+```
 
+<p>Selenide opens Chrome, runs the test and closes the browser. Break the test on purpose, for example by changing the expected text, and look at the error: it shows expected vs actual, plus a screenshot and the page source saved in <code>build/reports/tests</code>.</p>
+</div>
+</div>
 
-### Do you want to see a working example?
- 
-We created [Selenide examples](https://github.com/selenide-examples) group on github with examples of using Selenide:
+<div class="qs-step">
+<div class="qs-num">4</div>
+<div class="qs-body">
+<h2>Tune it (optional)</h2>
+<p>The defaults are sensible. When you need to change them, use code or system properties:</p>
 
-* for testing [Gmail](https://github.com/selenide-examples/gmail/tree/master/test/org/selenide/examples/gmail),
-* for testing [Google search](https://github.com/selenide-examples/google/blob/master/test/org/selenide/examples/google/selenide_page_object/GoogleTest.java).
-* for testing real [internet-bank](https://github.com/selenide-examples/selenide-allure-junit/blob/master/src/test/java/org/selenide/examples/InternetBankTest.java)
-* [Hangman game](https://github.com/selenide-examples/hangman/blob/main/test/uitest/selenide/HangmanSpec.java) - a reference open-source project that uses Selenide
+```java
+Configuration.browser = "firefox";        // -Dselenide.browser=firefox
+Configuration.headless = true;            // -Dselenide.headless=true
+Configuration.baseUrl = "https://staging.example.com";
+Configuration.timeout = 6000;             // default wait: 4000 ms
+```
 
-etc.
+<p>With <code>baseUrl</code> set, <code>open("/login")</code> is enough. To run on a Selenium Grid or in the cloud, set <code>Configuration.remote</code>.</p>
+</div>
+</div>
 
-### Share your examples!
+</section>
 
-If you have any examples of Selenide usage, feel free to share them with us!
+<section class="ai-band ai-band-compact full-width">
+<div class="container">
+<div class="row middle-xs">
+<div class="col-xs-12 col-md-7">
+<p class="eyebrow eyebrow-light">Or skip the typing</p>
+<h2 class="section-title text-white mb-1">Let your AI agent write the test.</h2>
+<p class="ai-lead">Install Selenide CLI, then ask Claude Code, Codex or Gemini to "write a login test for my app". It drives a real browser and saves the Selenide test for you.</p>
+</div>
+<div class="col-xs-12 col-md-5">
+<div class="terminal">
+<pre><span class="t-dim">$</span> npm install -g @selenide/cli
+<span class="t-dim">$</span> selenide install --skills</pre>
+</div>
+<p class="mt-2"><a class="link-arrow link-arrow-light" href="{{< ref "ai" >}}">MCP, Cursor, Copilot and more &rarr;</a></p>
+</div>
+</div>
+</div>
+</section>
 
-### Video tutorial
-<iframe src="//player.vimeo.com/video/107647158" width="800" height="450" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe> <p><a href="https://vimeo.com/107647158">How to start writing UI tests in 10 minutes</a> from <a href="https://vimeo.com/user20427140">Selenide</a> on <a href="https://vimeo.com">Vimeo</a>.</p> <p>Selenide tutorial</p>
+<section class="section">
+<p class="eyebrow">Next steps</p>
+<h2 class="section-title">Where to go from here.</h2>
+<div class="next-grid">
+<a class="next-card" href="{{< ref "documentation" >}}">
+<h4>Read the docs</h4>
+<p>Selectors, conditions, collections, page objects and configuration.</p>
+</a>
+<a class="next-card" href="https://github.com/selenide-examples">
+<h4>Browse examples</h4>
+<p>Real projects: TodoMVC, Cucumber, Kotlin, TestNG, Appium, Testcontainers, BrowserStack and more.</p>
+</a>
+<a class="next-card" href="{{< ref "why-selenide" >}}">
+<h4>See all features</h4>
+<p>Mobile, network mocks, downloads, video, soft asserts and clouds.</p>
+</a>
+<a class="next-card" href="https://github.com/selenide/selenide/discussions">
+<h4>Ask the community</h4>
+<p>GitHub Discussions, Telegram and Gitter. Friendly people, fast answers.</p>
+</a>
+</div>
+
+<h3 class="mt-5">See it on real projects</h3>
+<ul class="check-list">
+<li>Testing <a href="https://github.com/selenide-examples/gmail/tree/master/test/org/selenide/examples/gmail">Gmail</a></li>
+<li>Testing <a href="https://github.com/selenide-examples/google/blob/master/test/org/selenide/examples/google/selenide_page_object/GoogleTest.java">Google search</a> with page objects</li>
+<li>Testing a real <a href="https://github.com/selenide-examples/selenide-allure-junit/blob/master/src/test/java/org/selenide/examples/InternetBankTest.java">internet bank</a>, with Allure reports</li>
+<li><a href="https://github.com/selenide-examples/hangman/blob/main/test/uitest/selenide/HangmanSpec.java">Hangman game</a>: a reference open-source project tested with Selenide</li>
+</ul>
+</section>

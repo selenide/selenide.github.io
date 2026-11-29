@@ -1,8 +1,7 @@
 ---
-title: "Кто использует Selenide"
-header: "Кто использует Selenide"
-cssClass: testimonials
+title: Кто использует Selenide
+description: "От банков и телекома до e-commerce и медицины: некоторые компании, которые тестируют свои продукты с Selenide."
 url: users.html
 layout: users
-headerText:
+aliases: [thanks.html, contacts.html]
 ---

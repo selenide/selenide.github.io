@@ -1,12 +1,10 @@
 ---
 title: "Что говорят о Selenide"
-header: "Что говорят о Selenide"
-cssClass: quotes
+eyebrow: "Пользователи"
+description: "Что разработчики и тестировщики говорят о Selenide."
 url: quotes.html
-headerText:
+layout: prose
 ---
-
-<br>
 
 <blockquote>
     <p>
@@ -15,7 +13,6 @@ headerText:
     Lana Petrenko<br/>
     Senior Software Engineer In Test at Aledade, Inc.  
     <br>
-
 [<a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:6892107657344618497?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A6892107657344618497%2C6893925779655184384%29">source</a>]
 </blockquote>
 
@@ -27,9 +24,7 @@ headerText:
     </p>
     Hima Bindu Peteti, Senior SDET at Fannie Mae<br/>
     a former developer who moved to test automation to focus on her passion.
-
     <br>
-
 [<a href="https://www.meetup.com/NOVA-Software-Quality-Engineering-and-Automation-Meetup/events/254691657/">source</a>]
 </blockquote>
 

@@ -1,54 +1,124 @@
 ---
+title: Screenshots & video
+header: Screenshots, page source and video
+description: "Selenide takes a screenshot and saves the page source automatically on every failure. You can also take them on demand, keep them for passing tests, or record a video."
 url: documentation/screenshots.html
-
-title :
-header : Screenshots
-
-cssClass: docs
-headerText: >
-  <h4>Documentation</h4>
-  
-  Screenshots
+group: guide
+weight: 20
 ---
-
-{{< documentation-menu >}}
 
 ## Can Selenide take screenshots?
 
-Yes, Selenide takes screenshots **automatically** on every test failure. This is very useful for error analysis.
+Yes, Selenide takes a screenshot **automatically** on every test failure, and saves the HTML source of the page next to it.
+Links to both files are in the error message, so you can see what went wrong without rerunning the test:
 
-By default Selenide puts screenshots to folder `build/reports/tests`.
+```
+Element should have text "Hello, Johny!" {.welcome}
+Element: '<div class="welcome">Hello, guest</div>'
+Actual value: text="Hello, guest"
+Screenshot: file:/.../build/reports/tests/1764424212345.0.png
+Page source: file:/.../build/reports/tests/1764424212345.0.html
+Timeout: 4 s.
+```
 
+By default, Selenide saves them to the folder `build/reports/tests`.
 
-### Can I tell Selenide to put screenshots to a specific folder?
+### Can I tell Selenide to save screenshots to a specific folder?
 
-Yes. 
-You can use property `-Dselenide.reportsFolder=test-result/reports` to set any directory to store screenshots to.
-For v4.x use `-Dselenide.reports=test-result/reports`
-
-Another option is to set this folder directly from your code:
+Yes. Use the system property `-Dselenide.reportsFolder=test-result/reports`, or set the folder from your code:
 
 ```java
 Configuration.reportsFolder = "test-result/reports";
 ```
 
+### Can I save the page with styles and images?
 
-## JUnit and TestNG support
+Yes. In Chromium-based browsers (Chrome, Edge), Selenide can save the whole page as a single MHTML file, with styles, images and fonts, so it looks in your browser exactly as it did during the test:
 
-For JUnit and TestNG, there is a special support for taking screenshots also on successful tests.  
+```java
+Configuration.savePageSourceWithResources = true;  // or -Dselenide.savePageSourceWithResources=true
+```
 
-Let me remind: normally you don't need to setup screenshots in most cases because Selenide automatically takes 
-a screenshot when some of its checks like `$.shouldBe(..)` fails.  
+## Screenshots of passing tests: JUnit and TestNG
 
-But if you want to also automatically take screenshots
-1. in case of successful tests, or
-2. if some of non-Selenide check fails (like `assertEquals` or `assertThat`),
+Normally you don't need to set anything up, because Selenide takes a screenshot whenever one of its checks like `$.shouldBe(..)` fails.
 
-then you can do it by adding couple of lines. See below. 
+But if you also want screenshots
+1. of successful tests, or
+2. when a non-Selenide check fails (like `assertEquals` or `assertThat`),
 
-### For JUnit 4:
+add a couple of lines for your test framework:
 
-To automatically take screenshot of every failed test:
+<div class="tabs setup-tabs">
+<div class="tabs-header">
+<a href="#tab-shot-junit5" class="js_tabs_link tabs-link is-active">JUnit 5</a>
+<a href="#tab-shot-kotlin" class="js_tabs_link tabs-link">JUnit 5 (Kotlin)</a>
+<a href="#tab-shot-testng" class="js_tabs_link tabs-link">TestNG</a>
+<a href="#tab-shot-junit4" class="js_tabs_link tabs-link">JUnit 4</a>
+</div>
+<div id="tab-shot-junit5" class="js_tabs_content tabs-content is-active">
+
+```java
+@ExtendWith({ScreenShooterExtension.class})
+public class MyTest {
+  // ...
+}
+```
+
+With customization (screenshots of successful tests too, in a custom folder):
+
+```java
+public class MyTest {
+  @RegisterExtension
+  static ScreenShooterExtension screenshotEmAll =
+      new ScreenShooterExtension(true).to("target/screenshots");
+}
+```
+
+</div>
+<div id="tab-shot-kotlin" class="js_tabs_content tabs-content">
+
+```kotlin
+@ExtendWith(ScreenShooterExtension::class)
+class MyTest {
+  // ...
+}
+```
+
+With customization:
+
+```kotlin
+class MyTest {
+  companion object {
+    @JvmField
+    @RegisterExtension
+    val screenshotEmAll = ScreenShooterExtension(true).to("target/screenshots")
+  }
+}
+```
+
+</div>
+<div id="tab-shot-testng" class="js_tabs_content tabs-content">
+
+```java
+import com.codeborne.selenide.testng.ScreenShooter;
+
+@Listeners({ScreenShooter.class})
+public class MyTest {
+  // ...
+}
+```
+
+To take screenshots after every test, even successful ones, run this before your tests:
+
+```java
+ScreenShooter.captureSuccessfulTests = true;
+```
+
+</div>
+<div id="tab-shot-junit4" class="js_tabs_content tabs-content">
+
+Add the dependency `com.codeborne:selenide-junit4`, then:
 
 ```java
 import com.codeborne.selenide.junit.ScreenShooter;
@@ -61,71 +131,19 @@ public class MyTest {
 }
 ```
 
-To take screenshot of every test (even succeeded), use the following command:
+To take a screenshot of every test, even successful ones:
 
 ```java
 @Rule
 public ScreenShooter makeScreenshotOnFailure = ScreenShooter.failedTests().succeededTests();
 ```
 
+</div>
+</div>
 
-### For TestNG:
+## Whenever you want
 
-```java
-import com.codeborne.selenide.testng.ScreenShooter;
-
-@Listeners({ ScreenShooter.class})
-public class MyTest {
-  // ...
-}
-```
-
-To automatically take screenshots after every test (even succeeded), execute the following command before running tests:
-```java
-ScreenShooter.captureSuccessfulTests = true;
-```
-
-### For JUnit 5:
-
-#### How to use in Java:
-
-```java
-  @ExtendWith({ScreenShooterExtension.class})
-  public class MyTest {
-    // ...
-  }
-```
-
-How to use in Java (with customization):
-```java
-  public class MyTest {
-    @RegisterExtension
-    static ScreenShooterExtension screenshotEmAll = new ScreenShooterExtension(true).to("target/screenshots");
-  }
-```
-
-#### How to use in Kotlin:
-```kotlin
-  @ExtendWith(ScreenShooterExtension::class)
-  class MyTest {
-    // ...
-  }
-``` 
- 
-How to use in Kotlin (with customization):
-
-```kotlin
-  class MyTest {
-    companion object {
-      @JvmField
-      @RegisterExtension
-      val screenshotEmAll: ScreenShooterExtension = ScreenShooterExtension(true).to("target/screenshots");
-    }
-  }
-```
-
-### At any moment you wish
-Additionally, you can take screenshot at any moment with a single line of code:
+You can also take a screenshot at any moment with a single line of code:
 
 ```java
 import static com.codeborne.selenide.Selenide.screenshot;
@@ -133,12 +151,52 @@ import static com.codeborne.selenide.Selenide.screenshot;
 String pngFileName = screenshot("my_file_name");
 ```
 
-Selenide will create two files: `my_file_name.png` & `my_file_name.html`
+Selenide creates two files: `my_file_name.png` and `my_file_name.html`.
 
-Later we also added a method that can return a screenshot in a desired format (`BASE64`, `BYTES` or `FILE`):
+Or get the screenshot in the format you need (`BASE64`, `BYTES` or `FILE`):
 
 ```java
 String screenshotAsBase64 = Selenide.screenshot(OutputType.BASE64);
 byte[] decoded = Base64.getDecoder().decode(screenshotAsBase64);
 ```
 
+To capture a single element, call `screenshot()` on it: `File logo = $("#logo").screenshot();`
+
+## Video recording
+
+When a screenshot isn't enough to understand a flaky test, record a video of it.
+
+1. Add the dependency `com.codeborne:selenide-video-recorder:{{< param "current_version" >}}`.
+2. Add the extension to the test class and annotate the tests you want to investigate with `@Video`:
+
+```java
+@ExtendWith(VideoRecorderExtension.class)
+class CheckoutTest {
+  @Test
+  @Video
+  void canPayWithCard() {
+    // ...
+  }
+}
+```
+
+For TestNG, use `@Listeners(VideoRecorderListener.class)` instead of the extension.
+
+When such a test fails, the error message contains a link to the video:
+
+```
+Element should have text "Oreshnik"
+Actual value: text="Kokoshnik"
+Screenshot: file:/.../build/reports/tests/1732761758509.0.png
+Page source: file:/.../build/reports/tests/1732761758509.0.html
+Video: file:/.../build/reports/tests/1732761754743.0.mp4
+```
+
+By default, videos are kept only for failed tests. Change that in `src/test/resources/selenide.properties`:
+
+```properties
+selenide.video.mode=ALL          # record all tests, not only @Video ones (skip some with @NoVideo)
+selenide.video.save.mode=ALL     # keep videos of passing tests too
+```
+
+The recorder needs [FFmpeg](https://ffmpeg.org/) installed. See the [video recorder README](https://github.com/selenide/selenide/tree/main/modules/video-recorder) for all settings.

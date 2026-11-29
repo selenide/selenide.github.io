@@ -2,7 +2,7 @@
 selenide-web
 ===========
 
-Selenide website (English): selenide.org
+Selenide website: [selenide.org](https://selenide.org) (English) and [ru.selenide.org](https://ru.selenide.org) (Russian)
 
 Built with [Hugo](https://gohugo.io/) static site generator, hosted on GitHub Pages.
 
@@ -13,13 +13,17 @@ Built with [Hugo](https://gohugo.io/) static site generator, hosted on GitHub Pa
 # Install Hugo (macOS)
 brew install hugo
 
-# Start local dev server
+# Start local dev server (both languages)
 ./start.sh
-# or manually:
-hugo server --buildFuture --port 4001
 ```
 
-Open [http://localhost:4001](http://localhost:4001) in browser.
+Open [http://localhost:4003/en/](http://localhost:4003/en/) or [http://localhost:4003/ru/](http://localhost:4003/ru/) in browser.
+
+Production build, each language at the root of its own domain (output: `public/en`, `public/ru`):
+
+```bash
+hugo --minify --config hugo.toml,hugo-production.toml
+```
 
 
 ### Release process

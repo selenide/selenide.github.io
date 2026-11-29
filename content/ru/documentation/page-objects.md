@@ -1,24 +1,19 @@
 ---
+title: Page Objects
+header: "Page Objects — это просто!"
+description: "С Selenide пэдж обжекты получаются короткими и читаемыми. Никаких PageFactory, initElements и аннотаций: только ваша логика."
 url: documentation/page-objects.html
-title :
-header : Page Objects
-cssClass: docs
-headerText: >
-  <h4>Документация</h4>
-  
-  Page Objects
+group: guide
+weight: 10
 ---
-{{< documentation-menu >}}
 
-## Page Objects - это просто!
+## Page Objects с Selenide
 
-В мире тестирования очень популярен шаблон [Page Objects](https://github.com/SeleniumHQ/selenium/wiki/PageFactory). 
-Суть его в том, что для каждой страницы тестируемого приложения создаётся отдельный объект, методы которого инкапсулируют логику работы с отдельными элементами.
-Считается, что Page Object позволяет избежать дублирования локаторов в тестах. 
+В мире тестирования очень популярен шаблон [Page Object](https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/).
+Суть его в том, что для каждой страницы создаётся отдельный класс, _пэдж обжект_, который инкапсулирует логику работы с элементами этой страницы.
+Считается, что так можно избежать дублирования локаторов в тестах.
 
-А Selenide позволяет писать более короткие и читаемые Page Objects. 
-
-Вот как выглядит Page Object с Selenide. 
+А Selenide позволяет писать более короткие и читаемые пэдж обжекты. Вот как выглядит Page Object с Selenide:
 
 ```java
 public class GoogleSearchPage {
@@ -35,30 +30,44 @@ public class GoogleResultsPage {
 }
 ```
 
-Как видите, никаких ```PageFactory```, никаких ```initElements``` и прочего мусора. Ваш Page Object содержит 
-только вашу логику. 
+Как видите, никаких `PageFactory`, никаких `initElements` и прочего мусора.
+Ваш пэдж обжект содержит только вашу логику.
 
-А как же выглядит тест с использованием этих Page Objects? А вот так:
+А как выглядит тест? А вот так:
 
 ```java
-  GoogleSearchPage searchPage = open("/login", GoogleSearchPage.class);
-  GoogleResultsPage resultsPage = searchPage.search("selenide");
-  resultsPage.results().shouldHave(size(10));
-  resultsPage.results().get(0).shouldHave(text("Selenide: Concise UI Tests in Java"));
+GoogleSearchPage searchPage = open("/", GoogleSearchPage.class);
+GoogleResultsPage resultsPage = searchPage.search("selenide");
+resultsPage.results().shouldHave(size(10));
+resultsPage.results().get(0).shouldHave(text("Selenide: Concise UI Tests in Java"));
 ```
 
 Кто скажет, что это не просто?
 
+Поскольку элементы Selenide ленивые, их можно хранить и в обычных полях. Искать их будут только в момент использования:
+
+```java
+public class LoginPage {
+  private final SelenideElement username = $("#username");
+  private final SelenideElement password = $("#password");
+
+  public void loginAs(String user, String pass) {
+    username.setValue(user);
+    password.setValue(pass).pressEnter();
+  }
+}
+```
+
 ## Классический вариант Page Object
 
-Многим полюбился шаблон написания тестов, согласно которому на каждый веб-элемент создаётся поле в page object.
-У этого подхода есть недостатки, но Selenide позволяет делать и так:
+Многим полюбился стиль, при котором на каждый элемент страницы создаётся отдельное поле с аннотацией.
+У этого подхода есть недостатки, но если вам так хочется, Selenide позволяет делать и так:
 
 ```java
 public class GoogleSearchPage {
   @FindBy(how = How.NAME, using = "q")
   private SelenideElement searchBox;
-  
+
   public GoogleResultsPage search(String query) {
     searchBox.setValue(query).pressEnter();
     return page(GoogleResultsPage.class);
@@ -72,41 +81,43 @@ public class GoogleResultsPage {
 ```
 
 ### Какие такие недостатки?
-Один из недостатков "классического" варианта - это недостаточно динамичный. 
 
-Представьте, что вы пишете автотест для страницы, на которой есть английский алфавит из 26 букв.
-Вы действительно хотите определить **26 полей** в классе `AlphabetPage` с аннотациями `@FindBy`?
+Один из недостатков «классического» варианта — он недостаточно динамичный.
+
+Представьте страницу, на которой есть алфавит из 26 букв.
+Вы действительно хотите объявить в пэдж обжекте **26 полей**, каждое с аннотацией `@FindBy`?
 
 ```java
 class AlphabetPage {
-  @Find(By.xpath("//*[@letter='A']"))
+  @FindBy(xpath = "//*[@letter='A']")
   WebElement a;
 
-  @Find(By.xpath("//*[@letter='B']"))
+  @FindBy(xpath = "//*[@letter='B']")
   WebElement b;
-  
+
   // 24 more elements ...
 }
 ```
 
-И что если пользователь может менять язык, а в разных языках разное количество букв?   
-Или погодите, не собираетесь ли вы создать 7164 разных пэдж обжектов (под одному на каждый язык)? :)  
-Ах да, есть же кодогенерация, Lombok, процессинг аннотаций. Давайте, пусть ваше CV разбухнет.  
-Ещё AI попросите написать эти тысячи пэдж обжектов...
+А что если пользователь может менять язык, а в разных языках разное количество букв?
+Или погодите, не собираетесь ли вы создать 7164 пэдж обжекта, по одному на каждый язык? :)
+Ах да, есть же кодогенерация, Lombok и процессинг аннотаций. Давайте, пусть ваше CV разбухнет.
+Ещё AI попросите написать эти сотни пэдж обжектов...
 
-**Или вы всё-таки предпочитаете написать один короткий метод?**
+**Или вы всё-таки предпочитаете один короткий метод?**
 
 ```java
 public void pickLetter(char letter) {
-  $(by("letter", letter)).click();
+  $(by("letter", String.valueOf(letter))).click();
 }
 ```
 
 ## И напоследок про ООП
-Хочу напомнить, что изначальный смысл Page Objects состоял в том, чтобы инкапсулировать (то есть прятать!)
-логику работы с элементами. Тесты не должны ничего знать о веб-элементах, не должны оперировать напрямую с 
-XPath или другими селекторами. Тесты должны использовать публичные методы пэдж объекта. 
 
-То есть если уж вы объявляете поля для элементов, то пусть они будут приватными, а все операции с ними пусть осуществляются через публичные методы.
+Напомню, что изначальный смысл пэдж обжектов состоял в том, чтобы инкапсулировать (то есть _прятать_!) логику работы с элементами страницы.
+Тесты не должны ничего знать об элементах, локаторах и XPath. Вместо этого они должны вызывать методы пэдж обжекта.
+Так что если уж вы объявляете поля для элементов, пусть они будут _приватными_!
+
+Методы публичные, поля приватные.
 
 Иначе зачем весь этот ООП?

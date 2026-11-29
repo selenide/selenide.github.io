@@ -1,68 +1,26 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang }}">
-<head>
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="chrome=1" />
-  <meta name="author" content="{{ .Site.Params.author.name }}" />
-  <meta name="description" content="{{ .Title }}">
-  <meta name="keywords" content="{{ T "meta_keywords" }}">
 
-  <title>{{ .Title }}</title>
+	{{- partial "favicons.html" . -}}
+	{{- partial "head.html" . -}}
 
-  <link rel="shortcut icon" href="/favicon.ico"/>
-  {{ $popup := resources.Get "themes/ingmar/css/magnific-popup.css" | fingerprint }}
-  {{ $pygment := resources.Get "themes/ingmar/css/pygment_trac.css" | fingerprint }}
-  {{ $styles := resources.Get "themes/ingmar/css/styles.css" | fingerprint }}
-  <link rel="stylesheet" href="{{ $popup.RelPermalink }}">
-  <link rel="stylesheet" href="{{ $pygment.RelPermalink }}">
-  <link rel="stylesheet" href="{{ $styles.RelPermalink }}">
-  <link rel="alternate" type="application/rss+xml" title="RSS 2.0" href="/rss.xml" />
+	<body>
 
-  {{ $scaleFix := resources.Get "themes/ingmar/js/scale.fix.js" | fingerprint }}
-  {{ $magnificPopup := resources.Get "themes/ingmar/js/jquery.magnific-popup.min.js" | fingerprint }}
-  <script src="{{ $scaleFix.RelPermalink }}"></script>
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.13.1/jquery-ui.min.js"></script>
-  <script src="{{ $magnificPopup.RelPermalink }}"></script>
+		{{- partial "header.html" . -}}
 
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+		<main class="page-content" aria-label="Content">
+			<div class="container">
+				{{ block "main" . }}{{ end }}
+			</div>
+		</main>
 
-  {{ partial "analytics.html" . }}
-</head>
-<body>
-  <h1 style="display: none">{{ .Title }}</h1>
-  <div class="head">
-    <div class="wrapper">
-      <header>
+		{{- partial "footer.html" . -}}
 
-        <a id="selenide-logo" href="/index.html">
-          <img src="/images/selenide-logo-big.png" alt="Selenide logo"/>
-        </a>
+	<script src="/js/vendor/jquery-3.3.1.min.js"></script>
+	<script src="/js/vendor/particles.min.js"></script>
+	<script src="/js/vendor/scrollreveal.min.js"></script>
+	<script type="text/javascript" src="/js/vendor/slick.min.js"></script>
+	<script type="text/javascript" src="/js/script.js"></script>
+	</body>
 
-        {{ partial "main-menu.html" . }}
-      </header>
-    </div>
-  </div>
-
-  <div class="main">
-    <section>
-      {{ block "main" . }}{{ end }}
-    </section>
-  </div>
-
-  <div class="foot">
-    <div class="wrapper">
-      <footer>
-        <p>
-        <div>{{ T "footer_maintained_by" }}</div>
-        <a href="https://github.com/codeborne">
-          <img src="/images/codeborne-logo.png" width="300" height="49"/></a>
-        </p>
-      </footer>
-    </div>
-  </div>
-
-  {{ $selenideJs := resources.Get "themes/ingmar/js/selenide.org.js" | fingerprint }}
-  <script src="{{ $selenideJs.RelPermalink }}"></script>
-</body>
 </html>

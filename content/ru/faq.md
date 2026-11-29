@@ -1,71 +1,68 @@
 ---
-title: "ЧАВО"
-header: "Часто задаваемые вопросы"
-cssClass: faq
+title: ЧАВО
+header: Часто задаваемые вопросы
+description: "Настройки, браузеры, гриды и облака, мобилки, скриншоты, окна, AI-агенты и лицензия: коротко о главном."
 url: faq.html
-headerText: "Часто задаваемые вопросы"
+type: documentation
 ---
 
 ## Мотивация
 
-> Почему недостаточно Selenium webdriver
+### Почему недостаточно Selenium WebDriver? Зачем понадобилась ещё одна обёртка над Selenium?
 
-> Зачем понадобилась ещё одна обёртка над Selenium?
+Вкратце: короче код, лучше читается, не надо переизобретать велосипед.
 
-Вкратце: короче код, лучше читается, не надо переизобретать велосипед.  
-
-И куча дополнительных фич для тестирования.  
-И автоматические скриншоты и отчёты.  
-И запись видео.  
-И тесты для мобилок.  
+И куча дополнительных фич для тестирования.
+И автоматические скриншоты и отчёты.
+И запись видео.
+И тесты для мобилок.
+И AI-агенты, которые пишут тесты за вас.
 И много чего ещё...
 
-Подробный ответ [здесь](/documentation/selenide-vs-selenium.html)
-
+Подробный ответ [здесь]({{< ref "selenide-vs-selenium" >}}).
 
 ## Page Objects
-> Можно ли использовать Пэдж Обжекты с Selenide?
- 
-Да! Вы можете использовать Пэдж Обжекты с Selenide.
 
-Более того, с Selenide ваши page objects станут **короче и читабельнее**. [Тут подробности](/documentation/page-objects.html).
+### Можно ли использовать Page Objects с Selenide?
 
-## Настройки
-> Где я могу найти все доступные настройки Selenide?
+Да! Более того, с Selenide ваши page objects станут **короче и читабельнее**. [Тут подробности]({{< ref "page-objects" >}}).
 
-Описание всех настроек и значений по умолчанию можно найти в [javadoc](https://selenide.org/javadoc/current/com/codeborne/selenide/Configuration.html).
+## Настройки {#settings}
 
-> Как задать настройки Selenide?
+### Где найти список всех настроек Selenide?
 
-Selenide имеет очень разумные настройки по умолчанию, которые должны быть 
-удобны для большинства "нормальных" проектов. 
+Описание всех настроек и значений по умолчанию можно найти в [javadoc класса Configuration](https://selenide.org/javadoc/current/com/codeborne/selenide/Configuration.html).
 
-Но если всё-таки захочется запустить тесты с другими настройками, это можно сделать либо через System property:
+### Как изменить настройки Selenide?
+
+У Selenide очень разумные настройки по умолчанию, которые должны подойти большинству «нормальных» проектов.
+
+Если хочется других настроек, передайте их через system properties:
 
 ```
 -Dselenide.timeout=6000
 ```
 
-либо программно, прямо в тестах:
+либо задайте прямо в тестах:
 
 ```java
-public void setUp() {
+@BeforeAll
+static void setUp() {
   Configuration.timeout = 6000;
 }
 ```
 
-Ещё можно создать файл "selenide.properties" в classpath 
-(в типовом проекте это значит создать файл `src/test/resources/selenide.properties`):
+Ещё можно создать файл `selenide.properties` в classpath (в типовом проекте это `src/test/resources/selenide.properties`):
 
-```java
-> cat src/test/resources/selenide.properties
+```properties
 selenide.timeout=6000
 selenide.browser=edge
 selenide.remote=https://hub.lambdatest.com/wd/hub
 selenide.textCheck=FULL_TEXT
 ```
 
-Настройки браузера можно задавать не глобально, а каждый раз при открытии браузера:
+Настройки браузера не обязательно задавать глобально. Их можно передать и при открытии страницы:
+
 ```java
 Config config = new SelenideConfig().browser("firefox").browserSize("800x600");
 open("/one", config);
@@ -73,133 +70,143 @@ open("/one", config);
 
 [Используйте вдумчиво!](/2024/09/15/selenide-7.5.0/#new-configuration-for-every-browser)
 
-
 ## Браузеры
->Можно ли запустить тесты Selenide на Internet Explorer? А headless-браузере?
 
-Да.
-Selenide можно запускать с любым браузером, для которого существует webdriver. Самые популярные браузеры
-поддерживаются из коробки (chrome, firefox, edge, ie, safari, opera).
+### Какие браузеры можно использовать? Можно ли запускать тесты в headless-режиме?
 
-Некоторые менее популярные тоже поддерживаются, но требуют пары строк конфигурации (например, htmlunit).
-См. [Wiki](https://github.com/selenide/selenide/wiki/How-Selenide-creates-WebDriver).
+Selenide запускает тесты в любом браузере, для которого есть WebDriver. Chrome, Firefox, Edge и Safari работают из коробки, и любой из них можно запустить в headless-режиме:
+
+```
+-Dselenide.browser=firefox -Dselenide.headless=true
+```
 
 Другие браузеры тоже можно использовать, передав имя класса вебдрайвера (или фабрики).
+См. [Wiki](https://github.com/selenide/selenide/wiki/How-Selenide-creates-WebDriver).
 
-<br/>
+### Как сказать Selenide использовать браузер с моим кастомным профилем?
 
-Например, чтобы запустить тесты с браузером Firefox:
-```-Dselenide.browser=firefox```
+Подсуньте Selenide экземпляр WebDriver, настроенный так, как вам нужно.
+Подробности на [Wiki](https://github.com/selenide/selenide/wiki/How-Selenide-creates-WebDriver).
 
-<br/>
+### Можно ли использовать Selenide в связке с Selenium Grid?
 
->Как сказать Selenide использовать браузер с моим кастомным профайлом?
+Да. Просто добавьте настройку при запуске тестов:
 
-Вы можете подсунуть Selenide любой экземпляр webdriver, который вы можете создать с какими угодно параметрами.
-Смотри примеры на [Wiki](https://github.com/selenide/selenide/wiki/How-Selenide-creates-WebDriver).
-
-<br/>
-
->Можно ли использовать Selenide в связке с Selenium Grid?
-
-Да, Selenide поддерживает Selenium Grid. Просто добавьте настройку при запуске тестов:
-> -Dselenide.remote=https://your.grid.com:5678/wd/hub
+```
+-Dselenide.remote=https://your.grid.com:5678/wd/hub
+```
 
 Большинство функционала заработает автоматически.
-Но для некоторых фич (в частности, скачивания файлов) потребуется добавить зависимость `com.codeborne:selenide-grid`.
+Но для некоторых фич (например, скачивания файлов) потребуется зависимость `com.codeborne:selenide-grid`.
+См. [плагин selenide-grid](/2024/02/27/selenide-7.2.0/#download-files-to-folder-in-selenium-grid).
 
-См. [плагин selenide-grid](/2024/02/27/selenide-7.2.0/#download-files-to-folder-in-selenium-grid)
+### Можно ли использовать Selenide в связке с Selenoid?
 
->Можно ли использовать Selenide в связке с Selenoid?
+Да. Просто добавьте настройку при запуске тестов:
 
-Да, Selenide поддерживает Selenoid. Просто добавьте настройку при запуске тестов:
-> -Dselenide.remote=https://your.selenoid.com:5678/wd/hub  
+```
+-Dselenide.remote=https://your.selenoid.com:5678/wd/hub
+```
 
-Но для некоторых фич (в частности, скачивания файлов) потребуется добавить зависимость `com.codeborne:selenide-selenoid`.
-
+Большинство функционала заработает автоматически.
+Но для некоторых фич (например, скачивания файлов) потребуется зависимость `com.codeborne:selenide-selenoid`.
 См. [плагин selenide-selenoid](https://github.com/selenide/selenide/tree/main/modules/selenoid).
 
-<br/>
+### Можно ли использовать Selenide с Moon, BrowserStack, TestMu AI, Testcontainers или другими облачными провайдерами?
 
->Можно ли использовать Selenide в связке с Selenoid/Moon/BrowserStack/LambdaTest/TestMu AI/TestContainers или другими облачными провайдерами?
+Да. См. [Облака и гриды]({{< ref "clouds" >}}).
 
-Да. См. [доку](/documentation/clouds.html)
+### Можно ли использовать Selenide для тестирования мобильных приложений?
 
->Можно ли использовать Selenide для тестирования мобильных приложений?
+Да, Selenide поддерживает мобильные приложения с помощью Appium:
 
-Да, Selenide поддерживает тестирование мобильных приложений с помощью библиотеки Appium.
-
-Вот что вам нужно сделать:
-1. Добавить в зависимости селенидовский плагин [selenide-appium](https://github.com/selenide/selenide/tree/main/modules/appium).
-2. Найти рабочие примеры [на гитхабе](https://github.com/selenide-examples/selenide-appium)
-3. Посмотреть презентацию [Selenide для мобилок](https://seleniumcamp.com/talk/selenide-for-web-android-and-ios/)
-
+1. Добавьте в зависимости селенидовский плагин [selenide-appium](https://github.com/selenide/selenide/tree/main/modules/appium).
+2. Найдите рабочие примеры [на GitHub](https://github.com/selenide-examples/selenide-appium).
+3. Посмотрите доклад [Selenide для мобилок](https://www.youtube.com/watch?v=Y04rU7qV7Vg).
 
 ## Билд-скрипты
 
->Как запустить тесты Selenide на CI - сервере непрерывной интеграции?
+### Можно ли запускать тесты Selenide на CI-сервере?
 
-Для этого нужно написать билд-скрипт. Скорее всего он у вас уже есть.
-На [Wiki page](https://github.com/selenide/selenide/wiki/Build-script/) есть несколько примеров на Maven, Gradle и Ant.
+Да. Тесты на Selenide — это обычные тесты на JUnit или TestNG, поэтому они запускаются везде, где запускается ваш билд.
+Примеры для Maven и Gradle — на [Wiki](https://github.com/selenide/selenide/wiki/Build-script/).
 
+## Скриншоты
 
-## Скриншоты (снимок экрана)
+### Можно ли делать скриншоты?
 
-> Как сделать скриншот в тесте?
+Да. Selenide делает их автоматически при падении тестов, а ещё вы можете делать их когда угодно. См. [Скриншоты и видео]({{< ref "screenshots" >}}).
 
-См. [документация](/documentation.html) -> [Скриншоты](/documentation/screenshots.html)
+### Можно ли сказать Selenide сохранять скриншоты в определённую папку?
 
-> Как сказать Selenide сохранять скриншоты в другую папку?
+Да. См. [Скриншоты и видео]({{< ref "screenshots" >}}).
 
-См. [документация](/documentation.html) -> [Скриншоты](/documentation/screenshots.html)
+## Окна и вкладки браузера
 
+### Как переключаться между окнами или вкладками браузера?
 
-## Вкладки/окна браузера
+С помощью `switchTo()`:
 
-> Как переключаться между разными окошками / вкладками браузера?
+* `switchTo().window(1)` переключает на второе окно или вкладку (по индексу)
+* `switchTo().window("Checkout")` переключает по имени, handle или заголовку
+* `closeWindow()` закрывает текущее окно
 
-Для этого можно использовать API самого Selenium WebDriver.
+Selenide подождёт, пока окно появится. А «голый» API Selenium всегда под рукой: `getWebDriver().getWindowHandles()`.
 
-  * `getWebDriver().getWindowHandles()` - возвращает множество всех вкладок или окон
-  * `getWebDriver().getWindowHandle()` - возвращает уникальный идентификатор активной вкладки или окна.
+## AI-агенты
 
-## Исходный код Selenide
+### Могут ли AI-агенты писать тесты на Selenide?
 
-> Могу ли я посмотреть исходный код Selenide?
+Да. [Selenide MCP]({{< ref "mcp" >}}) и [Selenide CLI]({{< ref "cli" >}}) дают агентам вроде Claude Code, GitHub Copilot, Cursor, Codex и Gemini настоящий браузер и превращают их действия в код на Selenide.
+См. [AI и агенты]({{< ref "ai" >}}).
 
-Да. Исходный код Selenide выложен [на гитхабе](https://github.com/selenide/selenide/).
+## Исходный код
 
-> Могу ли я вносить изменения в Selenide?
+### Могу ли я посмотреть исходный код Selenide?
 
-Конечно! На то он и open source. 
-* Если умеете кодить сами, смело создавайте [Pull Request](https://github.com/selenide/selenide/pulls), 
-* если нет - оформляйте свои пожелалки в виде [issue](https://github.com/selenide/selenide/issues).
+Конечно. Он [на GitHub](https://github.com/selenide/selenide/).
 
-[Руководствуйтесь](https://github.com/selenide/selenide/blob/main/CONTRIBUTING.md) и
+### Могу ли я вносить изменения в Selenide?
 
-Мотивируйтесь:
-[Как законтрибьютить в опенсорс, чтобы не сгореть со стыда](https://www.youtube.com/watch?v=VtX7IpCHMS8&ab_channel=DEVCLUB.EU).
+Конечно! На то он и open source. Смело создавайте
+[pull request](https://github.com/selenide/selenide/pulls) или оформляйте свои пожелалки в виде
+[feature request](https://github.com/selenide/selenide/issues).
+Руководствуйтесь [гайдом для контрибьюторов](https://github.com/selenide/selenide/blob/main/CONTRIBUTING.md).
+
+И мотивируйтесь: [Как законтрибьютить в опенсорс, чтобы не сгореть со стыда](https://www.youtube.com/watch?v=VtX7IpCHMS8&ab_channel=DEVCLUB.EU).
 
 ## Лицензия
 
-> Сколько стоит Selenide?
+### Сколько стоит Selenide? Можно ли передать исходный код наших тестов заказчику?
 
-> Если наш заказчик потребует исходный код тестов, позволяет ли лицензия Selenide ему их передать?
+Selenide — __бесплатный__ продукт с __открытым исходным кодом__, распространяемый [по лицензии MIT](https://github.com/selenide/selenide/blob/main/LICENSE).
+Проще говоря, вы можете делать с ним всё что угодно.
 
-Selenide - __бесплатный__ продукт с __открытым исходным кодом__, распространяемый [по лицензии MIT](https://github.com/selenide/selenide/blob/master/LICENSE).
-Проще говоря, это значит, что вы можете делать с ним всё что угодно.
+### А точно Selenide не станет платным?
 
-> А точно вы не сделаете Selenide платным?
+Точно. Selenide всегда будет бесплатным.
 
-Точно. Selenide всегда будет бесплатным. 
+* Во-первых, потому что мы верим в open source.
+* Во-вторых, потому что мы не верим, что на этом можно много заработать. :)
 
-* Во-первых, потому, что мы верим в open-source. 
-* Во-вторых, потому, что мы не верим, что на этом можно заработать. :)
+Если Selenide экономит время вашей команде, вы можете [поддержать его на GitHub Sponsors]({{< param "github_sponsors" >}}).
+
+## Об этом сайте
+
+### Почему selenide.org на двух языках? {#two-languages}
+
+Потому что русский здесь — язык, а не страна.
+
+Автор Selenide — Андрей Солнцев, разработчик из Эстонии, для которого русский — родной язык.
+Ему проще сначала писать на родном языке, а потом переводить на английский.
+А ещё русская версия нужна множеству русскоязычных разработчиков по всему миру: в Эстонии, Латвии, Украине, Казахстане, Израиле, Германии и не только.
+
+Содержание у обеих версий одинаковое — читайте на том языке, который вам удобнее.
 
 ## Полезно почитать
 
-- Если у вас **Gradle**, **JUnit5**, **Allure** и **Selenide**, то вам стоит почитать [статью](https://medium.com/@rosolko/simple-allure-2-configuration-for-gradle-8cd3810658dd), где описан минимальный набор шагов и конфигураций для получения базового тестового окружения, так же можно посмотреть исходный код на [гитхабе](https://github.com/rosolko/allure-gradle-configuration).
-- Так же советуем почитать [статью](https://medium.com/@rosolko/boost-you-autotests-with-fast-authorization-b3eee52ecc19) о том, как можно с помощью одного простого действия значительно ускорить ваши тесты.
-- Тот же метод, только с [другой](https://medium.com/@rosolko/fast-authorization-level-local-storage-6c84e9b3cef1) реализацией.
-- Хороший обзор [что лучше, явные или неявные ожидания](https://seleniumcamp.com/talk/deep-dive-into-selenium-waits/)  (спойлер: плохи и те, и те - используйте селенидовские)
-- Вечно полезная статья [как прочитать много данных с веб-страницы?](http://barancev.github.io/read-data-from-web-page/) (спойлер: через JavaScript)
+* Настройка Gradle, JUnit 5, Allure и Selenide: читайте [статью](https://medium.com/@rosolko/simple-allure-2-configuration-for-gradle-8cd3810658dd) на Medium, код берите на [GitHub](https://github.com/rosolko/allure-gradle-configuration)
+* Один маленький шаг, который значительно ускоряет ваши тесты: [статья](https://medium.com/@rosolko/boost-you-autotests-with-fast-authorization-b3eee52ecc19) на Medium
+* Ещё один способ ускорить тесты: [статья](https://medium.com/@rosolko/fast-authorization-level-local-storage-6c84e9b3cef1) на Medium
+* Хороший обзор [что лучше, явные или неявные ожидания](https://seleniumcamp.com/talk/deep-dive-into-selenium-waits/) (спойлер: плохи и те, и другие — используйте селенидовские)
+* Вечно полезная статья [как прочитать много данных с веб-страницы?](http://barancev.github.io/read-data-from-web-page/) (спойлер: через JavaScript)
