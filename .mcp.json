@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "selenide": {
+      "command": "npx",
+      "args": [
+        "@selenide/mcp"
+      ]
+    }
+  }
+}

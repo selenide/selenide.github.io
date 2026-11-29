@@ -16,4 +16,4 @@ Thumbs.db
 .hugo_build.lock
 
 # Claude Code
-/.claude/settings.local.json
+/.claude
