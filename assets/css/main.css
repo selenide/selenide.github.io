@@ -5995,6 +5995,8 @@ code {
 .users-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
 .user-card { border: 1px solid var(--c-line); border-radius: 14px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.9rem; background: #fff; }
 .user-card[hidden] { display: none; }
+.users-grid.is-animated .user-card { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
+.users-grid.is-animated .user-card.is-shown { opacity: 1; transform: none; }
 .user-logo { height: 64px; display: flex; align-items: center; }
 .user-logo img { max-height: 56px; max-width: 180px; object-fit: contain; }
 .user-name { font-weight: 600; color: var(--c-ink); text-decoration: none; }

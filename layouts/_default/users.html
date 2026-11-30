@@ -47,8 +47,31 @@
 
 <script>
 (function () {
-  const cards = document.querySelectorAll('#selenide-users .user-card');
+  const grid = document.getElementById('selenide-users');
+  const cards = grid.querySelectorAll('.user-card');
   const chips = document.querySelectorAll('#user-tags a');
+
+  // Show users in random order (Fisher–Yates shuffle), so nobody is always first
+  const shuffled = Array.from(cards);
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  shuffled.forEach(c => grid.appendChild(c));
+
+  // Fade cards in one by one as they scroll into view
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    grid.classList.add('is-animated');
+    const observer = new IntersectionObserver(entries => {
+      entries.filter(e => e.isIntersecting).forEach((e, i) => {
+        e.target.style.transitionDelay = Math.min(i * 70, 1000) + 'ms';
+        e.target.classList.add('is-shown');
+        observer.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -40px 0px' });
+    cards.forEach(c => observer.observe(c));
+  }
+
   function filter() {
     const tag = decodeURIComponent(location.hash.slice(1)) || 'all';
     const isTag = tag === 'all' || Array.from(chips).some(c => c.dataset.tag === tag);
