@@ -10,7 +10,7 @@
 {{- $users := index hugo.Data.users site.Language.Lang }}
 <div class="users">
 <nav class="chip-nav users-filter" id="user-tags">
-<a href="#all" data-tag="all" class="is-active">{{ T "users_all" }} <span>{{ len $users }}</span></a>
+<a href="#all" data-tag="all" class="is-active">{{ T "users_all" }}</a>
 {{- range hugo.Data.user_tags }}
 <a href="#{{ . }}" data-tag="{{ . }}">{{ . }}</a>
 {{- end }}
