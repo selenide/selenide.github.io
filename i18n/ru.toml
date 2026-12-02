@@ -12,6 +12,8 @@ other = "Стать спонсором"
 other = "Selenide бесплатен и распространяется по лицензии MIT. Спонсорство помогает ему таким и оставаться."
 [footer_users]
 other = "Кто использует Selenide"
+[footer_examples]
+other = "Примеры Selenide"
 [footer_license]
 other = "Лицензия MIT"
 [footer_maintained]
