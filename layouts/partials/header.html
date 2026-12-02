@@ -21,7 +21,13 @@
 					</nav>
 				{{- end -}}
 
-				<a class="header-github" href="https://github.com/{{ .Site.Params.github_username }}" title="Selenide on GitHub" aria-label="Selenide on GitHub">
+				{{- with .Site.GetPage "/users" -}}
+				<a class="header-icon header-users{{ if eq .Permalink $.Permalink }} active{{ end }}" href="{{ .Permalink }}" title="{{ T "footer_users" }}" aria-label="{{ T "footer_users" }}">
+					<svg class="icon icon-users"><use xlink:href="/img/sprite.svg#users"></use></svg>
+				</a>
+				{{- end }}
+
+				<a class="header-icon header-github" href="https://github.com/{{ .Site.Params.github_username }}" title="Selenide on GitHub" aria-label="Selenide on GitHub">
 					<svg class="icon icon-github"><use xlink:href="/img/sprite.svg#github"></use></svg>
 				</a>
 
