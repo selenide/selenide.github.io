@@ -1,1 +1,1 @@
-hugo server --buildDrafts --disableFastRender --port=4003 --openBrowser
+hugo server --buildDrafts --disableFastRender --port=4001 --openBrowser
