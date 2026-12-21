@@ -1,7 +1,7 @@
 ---
 url: ai.html
 title: AI и агенты
-description: "Selenide MCP и Selenide CLI дают AI-агентам (Claude Code, GitHub Copilot, Cursor, OpenAI Codex, Gemini CLI) настоящий браузер с умными ожиданиями и превращают их действия в чистые тесты на Selenide."
+description: "Selenide CLI и Selenide MCP дают AI-агентам (Claude Code, GitHub Copilot, Cursor, OpenAI Codex, Gemini CLI) настоящий браузер с умными ожиданиями и превращают их действия в чистые тесты на Selenide."
 menu:
   main:
     weight: 4
@@ -12,7 +12,7 @@ menu:
 <p class="eyebrow eyebrow-light">AI и агенты</p>
 <h1 class="hero-header">Дайте AI-агенту настоящий браузер.<br><span class="hero-header-accent">Получите настоящие тесты на Selenide.</span></h1>
 <p class="hero-lead">
-<strong>Selenide MCP</strong> и <strong>Selenide CLI</strong> позволяют вашему агенту открывать страницы, кликать, вводить текст и проверять результат в настоящем браузере, с умными ожиданиями Selenide.
+<strong>Selenide CLI</strong> и <strong>Selenide MCP</strong> позволяют вашему агенту открывать страницы, кликать, вводить текст и проверять результат в настоящем браузере, с умными ожиданиями Selenide.
 А в итоге вы получаете чистые Java-тесты, которые можно отревьюить и закоммитить.
 </p>
 <div class="hero-actions">
@@ -53,8 +53,25 @@ menu:
 <section class="section section-alt full-width">
 <div class="container">
 <p class="eyebrow">Два способа подключить</p>
-<h2 class="section-title">MCP для IDE. CLI для терминала. Внутри один и тот же Selenide.</h2>
+<h2 class="section-title">CLI для терминала. MCP для IDE. Внутри один и тот же Selenide.</h2>
 <div class="tool-cards">
+<div class="tool-card">
+<p class="tool-badge">Selenide CLI</p>
+<h3>Selenide в виде команд терминала</h3>
+<p class="tool-best">Наша рекомендация для написания тестов. Лучше всего для Claude Code, OpenAI Codex, Gemini CLI — и для вас.</p>
+<ul class="check-list">
+<li><strong>Экономно по токенам:</strong> один короткий вызов на шаг, никаких схем инструментов в контексте.</li>
+<li><strong>Записывает по ходу дела:</strong> каждая команда превращается в строку кода на Selenide. <code>selenide code</code> выводит его, <code>selenide save</code> сохраняет тест в файл.</li>
+<li><strong>Свой скилл для агента в комплекте:</strong> <code>selenide install --skills</code> обучает агента всему набору команд.</li>
+<li><strong>Параллельные сессии:</strong> <code>-s &lt;name&gt;</code> запускает изолированные браузеры бок о бок.</li>
+</ul>
+
+```bash
+npm install -g @selenide/cli
+```
+
+<p><a class="link-arrow" href="{{< ref "cli" >}}">Документация Selenide CLI &rarr;</a></p>
+</div>
 <div class="tool-card">
 <p class="tool-badge">Selenide MCP</p>
 <h3>Набор браузерных инструментов для любого MCP-клиента</h3>
@@ -72,23 +89,9 @@ npx @selenide/mcp
 
 <p><a class="link-arrow" href="{{< ref "mcp" >}}">Документация Selenide MCP &rarr;</a></p>
 </div>
-<div class="tool-card">
-<p class="tool-badge">Selenide CLI</p>
-<h3>Selenide в виде команд терминала</h3>
-<p class="tool-best">Лучше всего для Claude Code, OpenAI Codex, Gemini CLI — и для вас.</p>
-<ul class="check-list">
-<li><strong>Экономно по токенам:</strong> один короткий вызов на шаг, никаких схем инструментов в контексте.</li>
-<li><strong>Записывает по ходу дела:</strong> каждая команда превращается в строку кода на Selenide. <code>selenide code</code> выводит его, <code>selenide save</code> сохраняет тест в файл.</li>
-<li><strong>Свой скилл для агента в комплекте:</strong> <code>selenide install --skills</code> обучает агента всему набору команд.</li>
-<li><strong>Параллельные сессии:</strong> <code>-s &lt;name&gt;</code> запускает изолированные браузеры бок о бок.</li>
-</ul>
-
-```bash
-npm install -g @selenide/cli
-```
-
-<p><a class="link-arrow" href="{{< ref "cli" >}}">Документация Selenide CLI &rarr;</a></p>
 </div>
+<div class="setup-tip">
+<strong>Что выбрать?</strong> Начните с <strong>CLI</strong>, если ваш агент умеет запускать команды терминала: он экономнее по токенам и пишет код теста по ходу дела. Выбирайте <strong>MCP</strong>, если у агента нет терминала (Claude Desktop, чат-ассистенты в IDE) или нужно то, что есть только в MCP: просмотр сетевых запросов, логи консоли и подсказки локаторов. Можно установить оба.
 </div>
 </div>
 </section>
@@ -160,17 +163,17 @@ $("#flash").shouldHave(text("You logged into"));
 </div>
 
 <div id="tab-claude" class="js_tabs_content tabs-content is-active">
-<p>Добавьте MCP-сервер:</p>
-
-```bash
-claude mcp add selenide -- npx @selenide/mcp
-```
-
-<p>Или используйте CLI со встроенным скиллом:</p>
+<p>Используйте CLI со встроенным скиллом (рекомендуется, экономнее по токенам):</p>
 
 ```bash
 npm install -g @selenide/cli
 selenide install --skills        # -> .claude/skills/selenide-cli/
+```
+
+<p>Или добавьте MCP-сервер:</p>
+
+```bash
+claude mcp add selenide -- npx @selenide/mcp
 ```
 
 </div>
@@ -208,7 +211,7 @@ selenide install --skills        # -> .claude/skills/selenide-cli/
 </div>
 
 <div id="tab-codex" class="js_tabs_content tabs-content">
-<p>Используйте CLI со скиллом для агентов, которые читают <code>.agents/skills/</code>:</p>
+<p>Используйте CLI со скиллом (рекомендуется) для агентов, которые читают <code>.agents/skills/</code>:</p>
 
 ```bash
 npm install -g @selenide/cli
@@ -226,7 +229,8 @@ args = ["@selenide/mcp"]
 </div>
 
 <div id="tab-gemini" class="js_tabs_content tabs-content">
-<p>Добавьте в <code>~/.gemini/settings.json</code> (или в <code>.gemini/settings.json</code> в проекте):</p>
+<p>Используйте CLI (рекомендуется, экономнее по токенам): <code>npm install -g @selenide/cli</code>, затем <code>selenide install --skills=agents</code>.</p>
+<p>Или добавьте MCP-сервер в <code>~/.gemini/settings.json</code> (или в <code>.gemini/settings.json</code> в проекте):</p>
 
 ```json
 {
@@ -239,7 +243,6 @@ args = ["@selenide/mcp"]
 }
 ```
 
-<p>Или используйте CLI: <code>npm install -g @selenide/cli</code>, затем <code>selenide install --skills=agents</code>.</p>
 </div>
 </div>
 
@@ -254,8 +257,8 @@ args = ["@selenide/mcp"]
 <h2 class="section-title">Полезно знать.</h2>
 <div class="faq">
 <details open>
-<summary>MCP или CLI: что выбрать?</summary>
-<p>MCP — если ваш агент живёт в IDE или чат-приложении. CLI — если в терминале: он экономнее по токенам и пишет код теста по ходу дела. Внутри у обоих один и тот же Selenide, так что можно использовать и то и другое.</p>
+<summary>CLI или MCP: что выбрать?</summary>
+<p>CLI — всегда, когда агент умеет запускать команды терминала: он экономнее по токенам и пишет код теста по ходу дела. MCP — если агент живёт в IDE или чат-приложении без терминала, или нужны просмотр сетевых запросов и подсказки локаторов. Внутри у обоих один и тот же Selenide, так что можно использовать и то и другое.</p>
 </details>
 <details>
 <summary>Будет ли это работать с моим агентом?</summary>

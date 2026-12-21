@@ -1,7 +1,7 @@
 ---
 url: ai.html
 title: AI & Agents
-description: "Selenide MCP and Selenide CLI give AI agents (Claude Code, GitHub Copilot, Cursor, OpenAI Codex, Gemini CLI) a real browser with smart waits, and turn what they do into clean Selenide Java tests."
+description: "Selenide CLI and Selenide MCP give AI agents (Claude Code, GitHub Copilot, Cursor, OpenAI Codex, Gemini CLI) a real browser with smart waits, and turn what they do into clean Selenide Java tests."
 menu:
   main:
     weight: 4
@@ -12,7 +12,7 @@ menu:
 <p class="eyebrow eyebrow-light">AI &amp; Agents</p>
 <h1 class="hero-header">Give your AI agent a real browser.<br><span class="hero-header-accent">Get real Selenide tests back.</span></h1>
 <p class="hero-lead">
-<strong>Selenide MCP</strong> and <strong>Selenide CLI</strong> let your coding agent open pages, click, type and verify results in a real browser, with Selenide's smart waits built in.
+<strong>Selenide CLI</strong> and <strong>Selenide MCP</strong> let your coding agent open pages, click, type and verify results in a real browser, with Selenide's smart waits built in.
 When it's done, you get clean Java tests you can review and commit.
 </p>
 <div class="hero-actions">
@@ -53,8 +53,25 @@ When it's done, you get clean Java tests you can review and commit.
 <section class="section section-alt full-width">
 <div class="container">
 <p class="eyebrow">Two ways to plug in</p>
-<h2 class="section-title">MCP for your IDE. CLI for your terminal. Same Selenide underneath.</h2>
+<h2 class="section-title">CLI for your terminal. MCP for your IDE. Same Selenide underneath.</h2>
 <div class="tool-cards">
+<div class="tool-card">
+<p class="tool-badge">Selenide CLI</p>
+<h3>Selenide as shell commands</h3>
+<p class="tool-best">Our recommendation for writing tests. Best for Claude Code, OpenAI Codex, Gemini CLI, and for you.</p>
+<ul class="check-list">
+<li><strong>Cheap on tokens:</strong> one short shell call per step, no tool schemas loaded into context.</li>
+<li><strong>Records as it goes:</strong> every command becomes a line of Selenide code. <code>selenide code</code> prints it, <code>selenide save</code> writes the test file.</li>
+<li><strong>Ships its own agent skill:</strong> <code>selenide install --skills</code> teaches your agent the full command set.</li>
+<li><strong>Parallel sessions:</strong> <code>-s &lt;name&gt;</code> runs isolated browsers side by side.</li>
+</ul>
+
+```bash
+npm install -g @selenide/cli
+```
+
+<p><a class="link-arrow" href="{{< ref "cli" >}}">Selenide CLI docs &rarr;</a></p>
+</div>
 <div class="tool-card">
 <p class="tool-badge">Selenide MCP</p>
 <h3>A browser toolbox for any MCP client</h3>
@@ -72,23 +89,9 @@ npx @selenide/mcp
 
 <p><a class="link-arrow" href="{{< ref "mcp" >}}">Selenide MCP docs &rarr;</a></p>
 </div>
-<div class="tool-card">
-<p class="tool-badge">Selenide CLI</p>
-<h3>Selenide as shell commands</h3>
-<p class="tool-best">Best for Claude Code, OpenAI Codex, Gemini CLI, and for you.</p>
-<ul class="check-list">
-<li><strong>Cheap on tokens:</strong> one short shell call per step, no tool schemas loaded into context.</li>
-<li><strong>Records as it goes:</strong> every command becomes a line of Selenide code. <code>selenide code</code> prints it, <code>selenide save</code> writes the test file.</li>
-<li><strong>Ships its own agent skill:</strong> <code>selenide install --skills</code> teaches your agent the full command set.</li>
-<li><strong>Parallel sessions:</strong> <code>-s &lt;name&gt;</code> runs isolated browsers side by side.</li>
-</ul>
-
-```bash
-npm install -g @selenide/cli
-```
-
-<p><a class="link-arrow" href="{{< ref "cli" >}}">Selenide CLI docs &rarr;</a></p>
 </div>
+<div class="setup-tip">
+<strong>Which one to pick?</strong> Start with the <strong>CLI</strong> if your agent can run shell commands: it's the cheaper option in tokens, and it records the test code as it goes. Pick <strong>MCP</strong> if your agent can't use a terminal (Claude Desktop, chat-style IDE assistants), or when you need what only MCP offers: network inspection, console logs and locator suggestions. You can install both.
 </div>
 </div>
 </section>
@@ -160,17 +163,17 @@ $("#flash").shouldHave(text("You logged into"));
 </div>
 
 <div id="tab-claude" class="js_tabs_content tabs-content is-active">
-<p>Add the MCP server:</p>
-
-```bash
-claude mcp add selenide -- npx @selenide/mcp
-```
-
-<p>Or use the CLI with its bundled skill:</p>
+<p>Use the CLI with its bundled skill (recommended, cheaper in tokens):</p>
 
 ```bash
 npm install -g @selenide/cli
 selenide install --skills        # -> .claude/skills/selenide-cli/
+```
+
+<p>Or add the MCP server:</p>
+
+```bash
+claude mcp add selenide -- npx @selenide/mcp
 ```
 
 </div>
@@ -208,7 +211,7 @@ selenide install --skills        # -> .claude/skills/selenide-cli/
 </div>
 
 <div id="tab-codex" class="js_tabs_content tabs-content">
-<p>Use the CLI with the skill for agents that read <code>.agents/skills/</code>:</p>
+<p>Use the CLI with the skill (recommended) for agents that read <code>.agents/skills/</code>:</p>
 
 ```bash
 npm install -g @selenide/cli
@@ -226,7 +229,8 @@ args = ["@selenide/mcp"]
 </div>
 
 <div id="tab-gemini" class="js_tabs_content tabs-content">
-<p>Add to <code>~/.gemini/settings.json</code> (or <code>.gemini/settings.json</code> in your project):</p>
+<p>Use the CLI (recommended, cheaper in tokens): <code>npm install -g @selenide/cli</code>, then <code>selenide install --skills=agents</code>.</p>
+<p>Or add the MCP server to <code>~/.gemini/settings.json</code> (or <code>.gemini/settings.json</code> in your project):</p>
 
 ```json
 {
@@ -239,7 +243,6 @@ args = ["@selenide/mcp"]
 }
 ```
 
-<p>Or use the CLI: <code>npm install -g @selenide/cli</code>, then <code>selenide install --skills=agents</code>.</p>
 </div>
 </div>
 
@@ -254,8 +257,8 @@ args = ["@selenide/mcp"]
 <h2 class="section-title">Good to know.</h2>
 <div class="faq">
 <details open>
-<summary>MCP or CLI: which one should I use?</summary>
-<p>Use MCP if your agent lives in an IDE or chat app. Use the CLI if it lives in a terminal: it's cheaper on tokens and produces test code as it goes. Both run the same Selenide underneath, so you can also use both.</p>
+<summary>CLI or MCP: which one should I use?</summary>
+<p>Use the CLI whenever your agent can run shell commands: it's cheaper on tokens and produces test code as it goes. Use MCP if your agent lives in an IDE or chat app without a terminal, or when you need network inspection or locator suggestions. Both run the same Selenide underneath, so you can also use both.</p>
 </details>
 <details>
 <summary>Does it work with my agent?</summary>
