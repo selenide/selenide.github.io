@@ -97,12 +97,12 @@ Enjoy code samples:
 ```java
 @Test
 public void pageUsingAjax() {
-  $("#username").shouldBe(visible);   // waits until elements appears
-  $("#username").shouldHave(text("Hello, Johny!")); // waits until elements gets text "Hello, Johny!"
+  $("#username").shouldBe(visible);   // waits until element appears
+  $("#username").shouldHave(text("Hello, Johny!")); // waits until element gets text "Hello, Johny!"
   $("#login-button").shouldHave(cssClass("green-button")); // waits until button gets green
   $("#login-button").shouldBe(disabled); // waits until button gets disabled
   $(".error").shouldNotBe(visible);  // waits until element disappears
-  $(".error").should(disappear);     // try to the same with a standard Selenium WebDriver!
+  $(".error").should(disappear);     // try to do the same with a standard Selenium WebDriver!
 }
 ```
 

@@ -22,7 +22,7 @@ You may have noticed that some web applications or sites change their language d
 * [Example](#example)
 
 ## Problem {#problem}
-In case you have international developers in your team all writing and running some tests on different computer, you also may have noticed that the very same tests is failing or passing because the applications was displayed in different languages on different machines.
+In case you have international developers in your team all writing and running some tests on different computers, you also may have noticed that the very same tests are failing or passing because the application was displayed in different languages on different machines.
 
 If the application decides about the language based on user location, it can be difficult to write stable tests running everywhere. But if it is just "preferred browser language of the user", then your task is much easier.
 

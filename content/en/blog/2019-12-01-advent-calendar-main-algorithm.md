@@ -40,7 +40,7 @@ new WebDriverWait(driver, 30)
 ```
 
 You don't need to waste your time and effort to decide where a waiting is needed.
-You don't need to see a flaky tests and investigate where you should add one more `new WebDriverWait`. 
+You don't need to see flaky tests and investigate where you should add one more `new WebDriverWait`. 
 
 With Selenide, everything is much more simple.
 Any line like this just **waits automatically** if needed:

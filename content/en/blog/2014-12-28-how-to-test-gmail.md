@@ -14,7 +14,7 @@ How would you test GMail if you were Google developer?
 It's a great exercise, try it once! 
 
 Automated testing of GMail is not trivial. It heavily uses ajax, elements are loaded dynamically, loading may take 
-more than few seconds, and there is no reasonable IDs/selectors. You would need to add "wait" for almost every operator!
+more than few seconds, and there are no reasonable IDs/selectors. You would need to add "wait" for almost every operator!
 
 * [Project "GMail test"](#gmail-project)
 * [Video](#video)
@@ -118,7 +118,7 @@ GMail interface has a "Refresh" button for reloading inbox. Let's find it by att
 ```java
 @Test
 public void userCanRefreshMessages() {
-  // In a real life:: INSERT INTO messages ...
+  // In real life: INSERT INTO messages ...
   $(by("title", "Refresh")).click();
   // In a real life: verify that the new message has appeared in the inbox
 }
