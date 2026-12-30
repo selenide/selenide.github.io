@@ -12,7 +12,11 @@ Hello!
 
 My name is Sergey Shimkiv. Below you can find some notes about Selenide/Selenium usage. <br/> <br/>
 
-### IE notes
+* [IE notes](#ie-notes)
+* [One way to add Selenide screenshot into the TestNG HTML reporter](#testng-screenshots)
+* [One way to work with customized Bootstrap HTML elements](#bootstrap-elements)
+
+### IE notes {#ie-notes}
 
 IE 11 x32/x64. In some cases after the actions with HTML elements (`click()` for example) you can receive an exception. <br />
 The cause of it could be synthetic events usage. The workaround is to use native events for IE:
@@ -25,7 +29,7 @@ See https://code.google.com/p/selenium/wiki/InternetExplorerDriver
 
 <br/>
 
-### One way to add Selenide screenshot into the TestNG HTML reporter
+### One way to add Selenide screenshot into the TestNG HTML reporter {#testng-screenshots}
 
 In some cases you might want to add Selenide's screenshots of failed tests into your TestNG HTML reporter.
 
@@ -55,7 +59,7 @@ In such case it is possible that your screenshot gathering implementation will c
 Just keep in mind that Selenide's screenshot file name (that will be taken directly after some exception) could be taken from `result.getThrowable().getMessage();`
 <br/> 
 
-### One way to work with customized Bootstrap HTML elements
+### One way to work with customized Bootstrap HTML elements {#bootstrap-elements}
 
 Tests often get complicated when you need to test customized HTML controls with complex logic.
 

@@ -21,7 +21,15 @@ tags: []
 
 Chromedriver предлагает следующий рецепт. 
 
-### 1. Добавить щепотку строк при открытии браузера:
+* [1. Добавить щепотку строк при открытии браузера](#before-opening-browser)
+* [2. В конце теста снять пенку с логов](#fetch-logs)
+* [3. Блюдо подаётся к отчёту примерно в таком виде](#browser-logs)
+* [4. Для гурманов можно подать десерт](#performance-logs)
+* [Плюс](#pros)
+* [Минус](#cons)
+* [Что теперь?](#whats-next)
+
+### 1. Добавить щепотку строк при открытии браузера: {#before-opening-browser}
 
 ```java
 LoggingPreferences logPrefs = new LoggingPreferences();
@@ -37,7 +45,7 @@ capabilities.setCapability("goog:loggingPrefs", logPrefs);
  и пользы в них не увидел. Знаете больше? Делитесь!   
  
 
-### 2. В конце теста снять пенку с логов:
+### 2. В конце теста снять пенку с логов: {#fetch-logs}
 
 ```java
 Logs logs = getWebDriver().manage().logs();
@@ -53,7 +61,7 @@ void printLog(LogEntries entries) {
   }
 ```
 
-### 3. Блюдо подаётся к отчёту примерно в таком виде:
+### 3. Блюдо подаётся к отчёту примерно в таком виде: {#browser-logs}
 
 ```java
 BROWSER logs:
@@ -66,7 +74,7 @@ Mon Dec 16 19:49:14 EET 2019 INFO console-api 21:18 "loaded loans"
 Здесь видны все логи, что есть обычно в Developer Tools -> Console. В том числе сообщения `console.log` и ошибки JavaScript.  
 
 
-### 4. Для гурманов можно подать десерт
+### 4. Для гурманов можно подать десерт {#performance-logs}
 
 ```json
 PERFORMANCE logs:
@@ -81,7 +89,7 @@ PERFORMANCE logs:
 {"message":{"method":"Network.loadingFinished","params":{"encodedDataLength":586,"requestId":"58583.71","shouldReportCorbBlocking":false,"timestamp":141473.994219}},"webview":"FF1A4E4EAAD7143749CD3740DF9BB95F"}
 ```
 
-### Плюс
+### Плюс {#pros}
 
 Каждая запись - это валидный JSON, его вполне можно парсить и анализировать прямо в тестах.
 
@@ -102,14 +110,14 @@ PERFORMANCE logs:
 }
 ``` 
 
-### Минус:
+### Минус: {#cons}
 
 * Что-то понять из этих логов сложно. Нужно строить поверх какие-то анализаторы. 
 * Здесь нет тела запроса. 
 
 
 
-## Что теперь?
+## Что теперь? {#whats-next}
 
 В следующий раз вы изучим другие возможности получить логи - со статусами и телами запросов. 
 

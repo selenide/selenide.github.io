@@ -16,7 +16,19 @@ It's a great exercise, try it once!
 Automated testing of GMail is not trivial. It heavily uses ajax, elements are loaded dynamically, loading may take 
 more than few seconds, and there is no reasonable IDs/selectors. You would need to add "wait" for almost every operator!
 
-### Project "GMail test"
+* [Project "GMail test"](#gmail-project)
+* [Video](#video)
+* [Let's analyze this](#analysis)
+* [Settings](#settings)
+* [Login](#login)
+* [Unread messages counter](#unread-messages-counter)
+* [Verifying inbox content](#inbox-content)
+* [Refreshing inbox](#refreshing-inbox)
+* [New message](#new-message)
+* [Undo - redo](#undo-redo)
+* [Findings](#findings)
+
+### Project "GMail test" {#gmail-project}
 
 But it's possible!
 In [Selenide Examples](https://github.com/selenide-examples) series we present a 
@@ -25,16 +37,16 @@ new message. Then it clicks "Undo", edits the message body and sends it again.
 And finally waits until the "Undo" button disappears.
 
 
-### Video
+### Video {#video}
 Here is a short video for demonstrating how it works:
 <iframe src="//player.vimeo.com/video/115448433" width="800" height="526" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
 
-## Let's analyze this
+## Let's analyze this {#analysis}
 Here is the github project: https://github.com/selenide-examples/gmail
 
 Let's take a look under the hood!
 
-### Settings
+### Settings {#settings}
 
 Before test run we need to set longer timeout, because GMail element tend to load longer than 4 seconds (which is a
 default timeout in Selenide). Let's set 10 seconds. Though at some conferences with slow WiFi even 10 was not
@@ -55,7 +67,7 @@ public static void openInbox() {
 Have you noticed how we wait until the page gets loaded? This show the power of Selenide: it's easy to find element
 by text, and it's easy to wait until it disappears.
 
-### Login
+### Login {#login}
 
 Performing user login is easy:
 
@@ -70,7 +82,7 @@ private static void login() {
 
 The last line is needed to fail fast if you configured wrong username or password.
 
-### Unread messages counter
+### Unread messages counter {#unread-messages-counter}
 
 In a real life, I would run tests with a predefined data set. Say, with 4 unread messages. And check for presence
 of text "Inbox (4)":
@@ -85,7 +97,7 @@ public void showsNumberOfUnreadMessages() {
 (But our case is harder: we need to test web application with real data that is not constant. Therefore let's limit
 ourselves to just check availability of text "Inbox".)
 
-### Verifying inbox content
+### Verifying inbox content {#inbox-content}
 
 Unfortunately all the GMail selectors are obfuscated. We cannot ID or other selectors.
 So, let's just verify that some texts are present on a page. We know that such messages should be definitely in my inbox:
@@ -99,7 +111,7 @@ public void inboxShowsUnreadMessages() {
 }
 ```
 
-### Refreshing inbox
+### Refreshing inbox {#refreshing-inbox}
 
 GMail interface has a "Refresh" button for reloading inbox. Let's find it by attribute `title`=`Refresh`.
 
@@ -115,7 +127,7 @@ public void userCanRefreshMessages() {
 In a real project I would add a new message into database, and verify that the new message has appeared in the inbox
 after pressing "Refresh" button.
 
-### New message
+### New message {#new-message}
 
 To compose a new message, let's click the "COMPOSE" button:
 
@@ -141,7 +153,7 @@ And finally, let's verify that the message has been sent:
 $(withText("Your message has been sent.")).shouldBe(visible);
 ```
 
-### Undo - redo
+### Undo - redo {#undo-redo}
 
 There is a very cool (but _experimental_) feature in GMail - "Undo". After an email has been sent,
 you can undo it during next 10 seconds. By clicking the "Undo" button, user can cancel sending the last message and
@@ -178,7 +190,7 @@ The message has been finally sent.
 
 Now GMail is tested. Google can sleep peacefully. :)
 
-## Findings
+## Findings {#findings}
 
 As you see, web interface without IDs can also be tested. Long loading time and ajax requests are not obstacles.
 Dynamic content is not stopper. The following are simple receipts to overcome these problems:

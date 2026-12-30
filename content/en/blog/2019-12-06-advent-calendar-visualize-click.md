@@ -14,7 +14,12 @@ Today is December 6th, you are reading the Selenide Advent calendar, and in toda
 technique how to catch some flaky tests.  
 
 
-# What's wring with clicks?
+* [What's wring with clicks?](#whats-wrong-with-clicks)
+* [Why Selenide hasn't solved it already?](#why-not-solved-yet)
+* [How to highlight the element?](#how-to-highlight)
+* [What's now?](#whats-next)
+
+# What's wring with clicks? {#whats-wrong-with-clicks}
 
 It's an eternal problem: flaky tests.
 One of typical reasons of flaky tests: click doesn't work.
@@ -23,7 +28,7 @@ As i described [in this video](https://www.youtube.com/watch?v=ibx8nVvt-Js) on D
  click in selenium often doesn't work if the element was moving or resizing at that moment. Or if it was covered by other element
  that suddenly appeared and got the click. 
 
-### Why Selenide hasn't solved it already?
+### Why Selenide hasn't solved it already? {#why-not-solved-yet}
 
 A global solution could be like this: method `$.click()` waits for completion of any animations and movements before actually performing the click.
 Currently, Selenide doesn't have such a solution. I guess it's impossible to make such waiting universal. 
@@ -46,7 +51,7 @@ feel free to drop me a notice.
 But what we can is to highlight the element that actually got the click. It will not solve the problem entirely,
 but at least it helps to localize the problem.
 
-### How to highlight the element?
+### How to highlight the element? {#how-to-highlight}
 
 You can add the following JS code to your application.  
 It listens for all click events on the page and adds highlights with a green border the element that actually got the click.  
@@ -71,7 +76,7 @@ You might need to adjust this code to your needs: it depends on your application
 
 Here you can see one example of possible solutions: [Highlighter](https://github.com/selenide-examples/gmail/blob/master/test/org/selenide/examples/gmail/Highlighter.java).
 
-## What's now?
+## What's now? {#whats-next}
 
 If you have flaky test (as all of us), you can start from this step.  
 At least you will see which element got the click. 

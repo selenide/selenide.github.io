@@ -18,7 +18,14 @@ Probably you need one of these methods - if your link doesn't have `href` attrib
 
 <br>
 
-# How can I download some file in my test?
+* [How can I download some file in my test?](#how-to-download)
+* [Selenide way: `HTTPGET`](#HTTPGET)
+* [Another way: `PROXY`](#PROXY)
+* [Tip](#tip)
+
+<br>
+
+# How can I download some file in my test? {#how-to-download}
 
 At some point of our career all of us will face the problem of downloading the file in the test.
 
@@ -76,7 +83,7 @@ we don’t need a `href` attribute anymore - and we just have to use:
 File report = element.download();
 ```
 
-### Tip:
+### Tip: {#tip}
 Remember to set the appropriate timeout if you want to download files that have a big size - it will take more time to download them. 
 
 File will be downloaded to the default folder (something like `C:\downloads and settings\downloads`).  

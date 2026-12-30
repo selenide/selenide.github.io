@@ -33,7 +33,11 @@ just like that, and we have to find some solution. In this case, in Selenium we 
  
 This way we were able to click the element and solve some of our problems occurring in tests.  
 
-#### But how can we do it in Selenide?  
+* [But how can we do it in Selenide?](#actions-in-selenide)
+* [Crazy drag and drop](#crazy-drag-and-drop)
+* [What's next](#whats-next)
+
+#### But how can we do it in Selenide? {#actions-in-selenide}
 
 As it turns out, it is easier and simpler than it was in Selenium.  
 Selenide solves many problems that were quite common in Selenium, but if we need to perform some things in a bit 
@@ -51,7 +55,7 @@ As we can see, `actions` is just a method available when we have:
 
 imported to our project. Notice that no driver is needed to use `actions()` method! 
  
-##### Crazy drag and drop
+##### Crazy drag and drop {#crazy-drag-and-drop}
 
 If you have read the documentation, you probably already know that there are two types of drag and drop operations available in Selenide by default:
 
@@ -82,7 +86,7 @@ In Selenide it should look like this:
 
 This way we can drag and drop some object to the desired location without using additional target identifiers. 
 
-## What's next
+## What's next {#whats-next}
  
 Of course, these are just two examples of using special methods in Selenide and user can experiment with many more options. 
 

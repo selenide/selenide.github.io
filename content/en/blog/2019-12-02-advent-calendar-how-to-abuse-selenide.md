@@ -12,7 +12,15 @@ Good year!
 
 It's December, 02, and we continue with our Selenide Advent Calendar. This time will talk about invalid use of Selenide.
 
-# How to abuse Selenide
+* [How to abuse Selenide](#how-to-abuse)
+* [Why this is a bad test?](#why-bad)
+* [Why this test is very bad?](#why-very-bad)
+* [Why this test is very-very bad?](#why-very-very-bad)
+* [What can you do?](#what-to-do)
+* [Why that code doesn't catch the Exception?](#why-exception-not-caught)
+* [What's now?](#whats-next)
+
+# How to abuse Selenide {#how-to-abuse}
 
 I often hear people complaining that the following code doesn't catch the exception:
 
@@ -31,7 +39,7 @@ If the banner has appeared, the test needs to close it.
 
 <br/>
 
-# Why this is a bad test?
+# Why this is a bad test? {#why-bad}
 
 Because **it's slow**.
 
@@ -41,7 +49,7 @@ It's awful. Are you a professional engineer? Your goal is to make your tests fas
 
 <br/>
 
-# Why this test is very bad?
+# Why this test is very bad? {#why-very-bad}
 
 Because  **it's unstable**.
 
@@ -50,7 +58,7 @@ Test decides that banner hasn't appeared and goes on. At this moment the banner 
 
 <br/>
 
-# Why this test is very-very bad?
+# Why this test is very-very bad? {#why-very-very-bad}
 
 Because **it doesn't test the banner**. 
 
@@ -64,7 +72,7 @@ But real users see the banner very rarely, and the error happens when they don't
 
 <br/>
 
-# What can you do?
+# What can you do? {#what-to-do}
 
 Obviously, you should have at least 2 tests: 
 1. Case when the banner appears, and
@@ -81,7 +89,7 @@ If you cannot, just delete this test. Cannot means CAN NOT.
 <br/>
 
 And finally, the initial question:
-# Why that code doesn't catch the Exception?
+# Why that code doesn't catch the Exception? {#why-exception-not-caught}
 
 You probably guessed it, right? 
 
@@ -106,7 +114,7 @@ Read the `java.lang.Error` javadoc:
 > An Error is a subclass of Throwable that indicates serious problems that a reasonable application **should not try to catch**. 
 > Most such errors are abnormal conditions.
 
-## What's now?
+## What's now? {#whats-next}
 
 I hope you will stop catching exceptions in tests. The goal of tests is to report errors, not catch them. 
 

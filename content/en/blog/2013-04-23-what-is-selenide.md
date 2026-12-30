@@ -14,7 +14,19 @@ The goal of Selenide is to resolve these problems.
 
 ![right](/images/selenide-logo-100x100.png)
 
-### What is Selenide
+* [What is Selenide](#what-is-selenide)
+* [Selenide key features](#key-features)
+* [Additional methods](#additional-methods)
+* [How Selenide overcomes Ajax?](#ajax)
+* [How to make screenshots automatically?](#screenshots)
+* [I want to try, how to start?](#how-to-start)
+* [Why yet another testing library?](#why-yet-another-library)
+* [Does somebody use Selenide?](#who-uses-selenide)
+* [Show me a working example!](#working-example)
+* [What means the name "Selenide"?](#name-meaning)
+* [Share your experience with us!](#share-experience)
+
+### What is Selenide {#what-is-selenide}
 [Selenide](https://selenide.org) is a wrapper for Selenium WebDriver that allows you easier and faster writing of UI Tests.
 With Selenide you can concentrate on business logic instead of solving all these endless browser/ajax/timeouts problems.
 
@@ -34,7 +46,7 @@ public void testLogin() {
 When you first execute `open`, Selenide automatically runs web browser and opens page `http://localhost:8080/login` (host and port are configurable).
 And closes the browser automatically when all tests are finished.
 
-### Selenide key features
+### Selenide key features {#key-features}
 Shortly, these are the key features of Selenide
 
 +  Concise API inspired by jQuery
@@ -44,7 +56,7 @@ Shortly, these are the key features of Selenide
 
 In short, the purpose of Selenide - is to **focus on business logic** and not to engage in perpetual annoying minor problems.
 
-### Additional methods
+### Additional methods {#additional-methods}
 Selenide provides additional methods for actions that cannot be done with a single command in Selenium WebDriver.
 These are radiobutton selection, selectbox selection, taking screenshots, clearing browser cache etc.
 
@@ -66,7 +78,7 @@ public void clearCache() {
 }
 ```
 
-### How Selenide overcomes Ajax?
+### How Selenide overcomes Ajax? {#ajax}
 
 Ajax is PITA (pain in the ass) for UI Testers.
 
@@ -94,7 +106,7 @@ public void pageUsingAjax() {
 }
 ```
 
-### How to make screenshots automatically?
+### How to make screenshots automatically? {#screenshots}
 That's easy! If you are using JUnit, just add this line to your base test class:
 
 ```java
@@ -119,7 +131,7 @@ TestNG users can add this annotation to their base test class:
 @Listeners({ ScreenShooter.class})
 ```
 
-### I want to try, how to start?
+### I want to try, how to start? {#how-to-start}
 
 Just add Selenide dependency to your project:
 
@@ -140,7 +152,7 @@ import static com.codeborne.selenide.Condition.*
 
 and it's ready! Start writing tests!
 
-### Why yet another testing library?
+### Why yet another testing library? {#why-yet-another-library}
 
 We have been using Selenium in different projects.
 And we discovered that every time we need to write the same code in order to start browser, close browser,
@@ -153,7 +165,7 @@ We decided to extract our repeating code into a separate open-source library.
 That's how [Selenide](https://selenide.org) was born.
 
 
-### Does somebody use Selenide?
+### Does somebody use Selenide? {#who-uses-selenide}
 Yes. In <a href="http://codeborne.com/" target="_blank">Codeborne</a> we have been using Selenide for 2 years in different project:
 
 *   Internet-banks
@@ -170,7 +182,7 @@ with different languages and testing frameworks:
 
 So you can be sure that Selenide is not just another raw open-source project. It's actually used and supported.
 
-### Show me a working example!
+### Show me a working example! {#working-example}
 
 You can find a reference open-source project that uses Selenide: [Hangman game](https://github.com/asolntsev/hangman).
 
@@ -178,7 +190,7 @@ We have also created project [Selenide examples](https://github.com/selenide-exa
 for testing different sites like [Gmail](https://github.com/selenide-examples/gmail) and
 [Google](https://github.com/selenide-examples/google).
 
-### What means the name "Selenide"?
+### What means the name "Selenide"? {#name-meaning}
 In chemistry, Selenide is chemical compound containing Selenium + something.
 
 So for UI Tests:
@@ -190,6 +202,6 @@ So for UI Tests:
 
 Enjoy the open-source chemistry!
 
-### Share your experience with us!
+### Share your experience with us! {#share-experience}
 We would be glad to get your feedback - tell us what you tried, how it worked. What succeeded, what failed?
 Feel free to write your feedback or questions to [googlegroup](mailto:selenide@googlegroups.com) or [privately to me](mailto:andrei.solntsev@gmail.com)!

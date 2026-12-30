@@ -13,14 +13,25 @@ Good evening!
 Here is the 9th day of Selenide Advent Calendar, and  
 I’ll tell you what excites the public most of all.    
 
-# Why statics were banned in Selenide 5.0.0, but allowed again in 5.4.0?
+* [Why statics were banned in Selenide 5.0.0, but allowed again in 5.4.0?](#why-statics-were-banned)
+* [How Selenide holds WebDrivers](#how-selenide-holds-webdrivers)
+* [Briefly about SelenideDriver](#selenide-driver)
+* [Here comes the question](#the-question)
+* [Selenide 5.0.0: Statics got a punch](#selenide-5.0.0)
+* [One important detail](#important-detail)
+* [And what failed then?](#what-failed)
+* [Selenide 5.4.0: Statics won](#selenide-5.4.0)
+* [P.S](#ps)
+* [What's now](#whats-next)
+
+# Why statics were banned in Selenide 5.0.0, but allowed again in 5.4.0? {#why-statics-were-banned}
 
 Short answer: we banned them occasionally. But it was good.
 
 Let me explain it in detail :)
 
 
-### How Selenide holds WebDrivers
+### How Selenide holds WebDrivers {#how-selenide-holds-webdrivers}
 
 Selenide stores webdriver instances in ThreadLocal.  
 It allows you to run tests in parallel: different threads get different webdrivers. The code looks like this: 
@@ -39,7 +50,7 @@ Say, method `$("a").click()` works like this:
   WebDriverRunner.webdriver.get().findElement("a").click();
 ```
 
-## Briefly about SelenideDriver
+## Briefly about SelenideDriver {#selenide-driver}
 
 But ThreadLocal implies one limitation: you cannot use two webdrivers in one thread  
 (as well as one webdriver in two threads - but aren't there yet).
@@ -63,13 +74,13 @@ inside Selenide itself. Every piece of Selenide code that needs a webdriver now 
 Yes, we had to pass this parameter everywhere...  
 
 
-## Here comes the question
+## Here comes the question {#the-question}
 
 What should we do with old good static methods `open()`, `$` and `$$`? They have to get `SelenideDriver` instance somewhere.
 Where to take it from?
 
 
-## Selenide 5.0.0: Statics got a punch
+## Selenide 5.0.0: Statics got a punch {#selenide-5.0.0}
 
 We added to class `WebDriverRunner` a third ThreadLocal:
 
@@ -92,7 +103,7 @@ public class MyPageObject {
 And re-open the webdriver between tests.
 
 
-### One important detail:
+### One important detail: {#important-detail}
 We did one more improvement in Selenide 5.0.0.
 
 Before 5.0.0, Selenide automatically opened a new browser if it wasn't opened yet. At any moment.   
@@ -105,7 +116,7 @@ That's why starting from version 5.0.0, Selenide didn't occasionally open a brow
 Instead, it said: "There is no an opened browser, I cannot do my job. You need to call method `open()` first."
 
 
-### And what failed then?
+### And what failed then? {#what-failed}
 
 
 The coincidence of these two factors led to the following problem:
@@ -124,7 +135,7 @@ But finally I gave up. Because it would be too big refactoring for many folks to
 After all, _we created Selenide to help people, right?_
 
 
-## Selenide 5.4.0: Statics won 
+## Selenide 5.4.0: Statics won {#selenide-5.4.0}
 
 How we finally solved this problem?
 
@@ -140,14 +151,14 @@ Now this "static" `SelenideDriver` is a singleton. It always exists. It's never 
 
   
   
-### P.S.
+### P.S. {#ps}
 That's why method `WebDriverRunner.getSelenideDriver()` disappeared in Selenide 5.4.0.
 
 I was surprised that many people have already managed to use it. People, I do not understand you! _How do you manage to use everything so wrong?_  
 Well, it was my mistake to make this method public. But I never mentioned it in any of my posts nor documentation. 
 I never recommended to use. How could someone decide to use it? How this magic happens?
  
-## What's now
+## What's now {#whats-next}
 
 We returned the possibility to declare your `SelenideElement`s in static fields. 
   

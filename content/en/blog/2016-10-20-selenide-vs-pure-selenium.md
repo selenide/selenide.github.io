@@ -13,25 +13,34 @@ A real engineer should use pure Selenium to understand how it works inside.
 
 And that's why it's bad.  
 
-## A story of true driver
+* [A story of true driver](#true-driver)
+* [Coverage](#coverage)
+* [Reports](#reports)
+* [But if something should happen](#if-something-happens)
+* [Ready solutions](#ready-solutions)
+* [Sit and drive](#sit-and-drive)
+* [So what, shouldn't we learn Selenium?](#should-we-learn-selenium)
+* [Of course, learn!](#of-course-learn)
+
+## A story of true driver {#true-driver}
 
 Imagine: you are in a great hurry to get on the plane. Get in a taxi, say: "Urgently to the airport!"
 And the taxi driver tells you: now I will put the motor on the frame, fasten the wheels, fill up the fuel - and we will go!
 
 You freak out, but ok, since this is the accepted practice in this industry, then you have to wait.
 
-### Coverage
+### Coverage {#coverage}
 
 You wait five minutes, glancing nervously at your watch. You say: "Well, are we going already?"
 And you hear: "Yes, I have already screwed half the nuts in the motor." And proudly adds: "I have 70% nut coverage!"
 
-### Reports
+### Reports {#reports}
 
 After another five minutes, you nervously ask again and hear: "Yes, yes, everything is cool! The seats are almost set." 
 And he proudly adds: "You can see the report with pictures of the steps taken."
 
 
-### But if something should happen
+### But if something should happen {#if-something-happens}
 
 You swear loudly and say, "What the hell? Why don't we just get in the car and drive?"  
 And the driver says: “Let the junior engineers drive factory cars.  
@@ -39,7 +48,7 @@ True drivers need to know how it works inside."
 And proudly adds: "But if something should happen, I can figure out what's broken."
 
 
-### Ready solutions
+### Ready solutions {#ready-solutions}
 
 Needless to say, five minutes after the start of the movement, spark plug gets broken.  
 The driver says: "Yes, this is a typical problem. I know what to do. I've had it.  
@@ -50,14 +59,14 @@ a ready-made solution in his garage, which he stole from a previous project.
 
 Yeah guys, this is the dude who prefers pure Selenium.
 
-### Sit and drive
+### Sit and drive {#sit-and-drive}
 Sooner or later, you give up and catch another car, in which everything is ready, configured and filled.  
 It just rides. And the driver just takes you to the airport. In time.    
 
 This is an engineer using Selenide. 
 
 
-## So what, shouldn't we learn Selenium?
+## So what, shouldn't we learn Selenium? {#should-we-learn-selenium}
 
 I hope you find it funny at this place.  
 Probably some of you feel offended. And this is good! The more offensive the better.  
@@ -73,7 +82,7 @@ _If everyone uses only ready tools, we will soon have no real specialists left!_
 
 My answer is:
 
-### Of course, learn!
+### Of course, learn! {#of-course-learn}
 
 Sure, we should learn. We must learn. It's absolutely necessary.  
 

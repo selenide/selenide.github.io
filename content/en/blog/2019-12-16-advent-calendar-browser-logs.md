@@ -23,7 +23,15 @@ It may be useful if you want to know what errors happened during test run, or wh
 Chromedriver suggests the following receipt. 
 
 
-### 1. Add a couple of lines before opening a browser:
+* [1. Add a couple of lines before opening a browser](#before-opening-browser)
+* [2. Fetch the logs in the end of test](#fetch-logs)
+* [3. This is how BROWSER logs look like](#browser-logs)
+* [4. And this is how PERFORMANCE logs look like](#performance-logs)
+* [Pros](#pros)
+* [Cons](#cons)
+* [What's next?](#whats-next)
+
+### 1. Add a couple of lines before opening a browser: {#before-opening-browser}
 
 ```java
 LoggingPreferences logPrefs = new LoggingPreferences();
@@ -38,7 +46,7 @@ Not sure about other browsers.
 Besides `BROWSER` and `PERFORMANCE` there are other types too, but I didn't understand them. 
 
 
-### 2. Fetch the logs in the end of test:
+### 2. Fetch the logs in the end of test: {#fetch-logs}
 
 ```java
 Logs logs = getWebDriver().manage().logs();
@@ -54,7 +62,7 @@ void printLog(LogEntries entries) {
   }
 ```
 
-### 3. This is how BROWSER logs look like:
+### 3. This is how BROWSER logs look like: {#browser-logs}
 
 ```java
 BROWSER logs:
@@ -67,7 +75,7 @@ Mon Dec 16 19:49:14 EET 2019 INFO console-api 21:18 "loaded loans"
 Here you can see all logs usually seen at "Developer Tools" -> "Console" tab. Including `console.log` messages and JavaScript errors.  
 
 
-### 4. And this is how PERFORMANCE logs look like:
+### 4. And this is how PERFORMANCE logs look like: {#performance-logs}
 
 ```json
 PERFORMANCE logs:
@@ -82,7 +90,7 @@ PERFORMANCE logs:
 {"message":{"method":"Network.loadingFinished","params":{"encodedDataLength":586,"requestId":"58583.71","shouldReportCorbBlocking":false,"timestamp":141473.994219}},"webview":"FF1A4E4EAAD7143749CD3740DF9BB95F"}
 ```
 
-### Pros
+### Pros {#pros}
 
 Every record is a valid JSON. You can parse and analyze right in your test.
 
@@ -103,14 +111,14 @@ This is how the first record looks formatted:
 }
 ``` 
 
-### Cons
+### Cons {#cons}
 
 * It's hard to understand those logs. Some additional analyzers might be needed. 
 * We don't see request body here.  
 
 
 
-## What's next?
+## What's next? {#whats-next}
 
 Next time we will try other ways to get browser logs - including http statuses and request bodies.
 

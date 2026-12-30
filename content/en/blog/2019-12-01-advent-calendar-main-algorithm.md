@@ -22,7 +22,13 @@ I am starting, and you can continue - just give me a notice by any possible way.
 
 Today topic is:
 
-# The Main Algorithm
+* [The Main Algorithm](#main-algorithm)
+* [Doesn't it slower my tests?](#does-it-slow-down-tests)
+* [How it works?](#how-it-works)
+* [The devil is in the details](#devil-in-details)
+* [What's now?](#whats-next)
+
+# The Main Algorithm {#main-algorithm}
 
 The main feature of Selenide, as many of you say, is _automated waiting_.  
 To wait for some event, You don't need to copy-paste boilerplate code like this:
@@ -43,7 +49,7 @@ Any line like this just **waits automatically** if needed:
 $(byText("COMPOSE")).shouldBe(visible);
 ```
 
-### Doesn't it slower my tests?
+### Doesn't it slower my tests? {#does-it-slow-down-tests}
 
 No. 
 
@@ -54,7 +60,7 @@ And only if the element will not appear after 4 seconds, then Selenide will fail
 
 Of course, those numbers 4s and 100ms are configurable.
 
-### How it works?
+### How it works? {#how-it-works}
 
 We are getting to the Main Algorithm. Actually, it's very simple.  
 
@@ -81,7 +87,7 @@ In reality, this code [is a bit more complex](https://github.com/selenide/seleni
 It's because it's "generic" - not only for `shouldBe(visible)`, but for all other methods and conditions.
 
 As you know, 
-### the devil is in the details 
+### the devil is in the details {#devil-in-details}
 
 In the code shown above, there is plenty of questions:
 
@@ -101,7 +107,7 @@ In the code shown above, there is plenty of questions:
 Our answers to these questions have been changing in time. And will probably change. 
 But the essence remains.
 
-## What's now?
+## What's now? {#whats-next}
 I hope you will now understand Selenide waiting instead of perceiving it as a "black magic".
 It will probably help you during debugging of some corner cases and mystical test failures. 
 

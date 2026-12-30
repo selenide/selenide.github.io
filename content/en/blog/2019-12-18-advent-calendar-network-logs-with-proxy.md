@@ -15,7 +15,13 @@ They both were not ideal because they cannot read BODY of requests and responses
 
 Finally, we try a third way - using a Selenide built-in proxy server.
 
-### Before test
+* [Before test](#before-test)
+* [After test](#after-test)
+* [Pros](#pros)
+* [Cons](#cons)
+* [What's now?](#whats-next)
+
+### Before test {#before-test}
 
 As you know, Selenide already has built-in proxy server. You only need to enable it: 
 
@@ -38,7 +44,7 @@ Now you need to say the proxy to start tracking requests:
   bmp.newHar("pofig");
 ```
 
-### After test
+### After test {#after-test}
 
 Now you need to get a HAR and analyze its entries: 
 
@@ -54,13 +60,13 @@ Everything that we dreamed about.
 
 <img src="/images/2019/12/har.entries.png" alt="HAR entries"/>
 
-### Pros:
+### Pros: {#pros}
 
 * It has all data you needed
 * It's easy to analyze it programmatically 
 * Works in all browsers
 
-### Cons:
+### Cons: {#cons}
 
 There is only one possible problem. When you run tests and browsers on different machines, and the "tests" machine 
 is not accessible from the "browsers" machine, it's just technically impossible to use proxy server.  
@@ -72,7 +78,7 @@ If you need a cluster (grid) - just run TESTS on different cluster nodes (and th
 There is no reasons to make it more complex.
 
 
-## What's now?
+## What's now? {#whats-next}
 
 Now we can read network data during tests run.  
 But I hope you don't really use it often. Usually it should not be needed. Maybe in very rare cases.     

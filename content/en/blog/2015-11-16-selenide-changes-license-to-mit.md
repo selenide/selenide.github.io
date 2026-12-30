@@ -18,13 +18,16 @@ MIT is **the most permissive license**.
 
 [Here you can find](http://choosealicense.com/) illustration for differences between most common open-source licenses MIT, Apache and GPL.
 
-### Why not LGPL?
+* [Why not LGPL?](#why-not-lgpl)
+* [Why we changed the license?](#why-license-changed)
+
+### Why not LGPL? {#why-not-lgpl}
 
 Actually we like LGPL. LGPL means that you must publish your code as open-source **only if** you include Selenide
 code into your product. But you use Selenide in tests, so you don't include Selenide
 into code that is delivered to your customers. That's why you don't need to publish your source code.
 
-### Why we changed the license?
+### Why we changed the license? {#why-license-changed}
 
 It seems that many companies are just afraid of GPL. They just don't want to have any business with GPL, without diving
 into details. That's why we decided to switch Selenide license to the most permissive - MIT license.

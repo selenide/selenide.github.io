@@ -14,10 +14,15 @@ The problem is that we all understand "simplicity" differently.
 
 Let me show an example from one of site comments. So we can compare two variants and decide which one is simple.  
 
-### A goal
+* [A goal](#goal)
+* [HTML structure](#html-structure)
+* [The complex code](#complex-code)
+* [The simple code](#simple-code)
+
+### A goal {#goal}
 There is some "Gmail"-like list with checkboxes and titles. We need a page object allowing to find by title and click one or more checkboxes.
 
-### HTML structure
+### HTML structure {#html-structure}
 is not really important, but it looks like this:
 
 ```html
@@ -37,7 +42,7 @@ is not really important, but it looks like this:
 
 here we have several `<div class="box">`, each contains a pair `<div class="boxCheckbox">` + `<div class="boxLabel">`.
 
-### The complex code
+### The complex code {#complex-code}
 
 The following is a **typical** code that I saw so many-many times.
 I often think that this **is** nowadays automation.   
@@ -96,7 +101,7 @@ and why [`@FindBy` doesn't make things better](https://asolntsev.github.io/ru/20
  
 Just compare these two code snippets.    
 
-### The simple code
+### The simple code {#simple-code}
 
 I managed to convert the code above to Selenide:
 

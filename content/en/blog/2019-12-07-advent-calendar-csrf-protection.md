@@ -13,7 +13,17 @@ Hi all!
 Today is 7th day of our Selenide Advent Calendar.    
 Today we will talk about testing security.   
 
-# What is CSRF?
+* [What is CSRF?](#what-is-csrf)
+* [How to check the protection?](#how-to-check)
+* [Sounds hard. How to program it?](#how-to-program)
+* [Step 1. Enable Selenide proxy](#enable-proxy)
+* [Step 2. Add listener for the proxy](#add-listener)
+* [Step 3. Implement AuthenticityTokenChecker](#authenticity-token-checker)
+* [Step 4. Send hacked POST request](#send-hacked-request)
+* [Step 5. Fail the test if some hacked request hasn't got "Forbidden" error](#fail-the-test)
+* [What's now?](#whats-next)
+
+# What is CSRF? {#what-is-csrf}
 
 [CSRF](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)) is one of the most popular security attacks (Cross-Site Request Forgery).   
 
@@ -23,14 +33,14 @@ Typically it's called `authenticityToken` (though the name may vary).
 A typical mistake is when web-application either doesn't send `authenticityToken` to server with some POST request or
 doesn't check it on server side. 
 
-### How to check the protection?
+### How to check the protection? {#how-to-check}
 
 I assume you have some automated tests covering the most critical functionality of your web application.  
 We will kill two birds with one stone: during run of your tests, we will intercept every POST request and send exactly 
 the same request, but with modified `authenticityToken`. And verify that the server returned an error. Usually it should be "403 Forbidden". 
 
 
-### Sounds hard. How to program it?
+### Sounds hard. How to program it? {#how-to-program}
 
 Now so hard.  
 As you know, Selenide can run its own embedded proxy server. Initially it was created for downloading files, but
@@ -40,7 +50,7 @@ We are going to use it.
 <br/> 
 <br/> 
 
-#### Step 1. Enable Selenide proxy 
+#### Step 1. Enable Selenide proxy {#enable-proxy}
 
 ```java
 Configuration.proxyEnabled = true;
@@ -51,7 +61,7 @@ Configuration.proxyEnabled = true;
 <br/> 
 <br/> 
 
-#### Step 2. Add listener for the proxy
+#### Step 2. Add listener for the proxy {#add-listener}
 
 ```java
 abstract class BaseTest {
@@ -67,7 +77,7 @@ I hope we will implement adding listeners at any moment in next Selenide release
 
 <br/>
 
-#### Step 3. Implement AuthenticityTokenChecker
+#### Step 3. Implement AuthenticityTokenChecker {#authenticity-token-checker}
 
 ```java
 import com.codeborne.selenide.Configuration;
@@ -111,7 +121,7 @@ will still send the original request, and the normal flow of your test will not 
 
 <br/>
 
-#### Step 4. Send hacked POST request
+#### Step 4. Send hacked POST request {#send-hacked-request}
 
 ```java
 
@@ -160,7 +170,7 @@ This implementation uses Java 11 built-in `HttpClient`. If you are that poor guy
 
 <br/>
 
-#### Step 5. Fail the test if some hacked request hasn't got "Forbidden" error
+#### Step 5. Fail the test if some hacked request hasn't got "Forbidden" error {#fail-the-test}
 
 ```java
 abstract class BaseTest {
@@ -179,7 +189,7 @@ abstract class BaseTest {
 
 <br/>
 
-## What's now?
+## What's now? {#whats-next}
 
 We managed to automatically check if our application is protected against CSRF attacks.  
 (It's not theoretical: we actually did it in one project and found two vulnerabilities in a real internet-bank.) 

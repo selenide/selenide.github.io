@@ -8,7 +8,14 @@ headerText: "Selenide Advent Calendar<br/>Day 20"
 tags: []
 ---
 
-# Big "wait" theory
+* [Big "wait" theory](#big-wait-theory)
+* [Modern problems require modern solutions](#modern-solutions)
+* [1. `Thread.sleep()`](#thread-sleep)
+* [2. How to wait for page to load?](#wait-for-page-load)
+* [3. Changing state of an element](#element-state)
+* [What's next?](#whats-next)
+
+# Big "wait" theory {#big-wait-theory}
 
 The topic of "wait" mechanism is well-known and sometimes can be controversial.  
 The fact is that modern websites are problematic to be tested by test automation frameworks and generate many situations 
@@ -36,9 +43,9 @@ element = $(<cssSelector>).shouldBe(visible);
 
 Today we won’t be looking at assertions and wait mechanism from the technical point of view, but we will think about good ideas and examples of using particular assertions in different situations. 
 
-## Modern problems require modern solutions
+## Modern problems require modern solutions {#modern-solutions}
  
-### 1. `Thread.sleep()`
+### 1. `Thread.sleep()` {#thread-sleep}
 
 This is the worst possible thing, that could happen to our tests in Selenium.
  
@@ -51,7 +58,7 @@ There is no need to explain why it’s a bad thing.
 Although `sleep()` is still available in Selenide, smart assertions mentioned before make it useless in sense of 
 waiting for anything on the page. Check next points.
 
-### 2. How to wait for page to load?
+### 2. How to wait for page to load? {#wait-for-page-load}
  
 The easiest way is to choose some element from the page that we want to load and use Selenide method:
 
@@ -70,7 +77,7 @@ $(element).should(disappear);
 
 This way we create double-check for moving from one page to another, even if it takes a lot of time and previously we needed `Thread.sleep()`.
 
-### 3. Changing state of an element
+### 3. Changing state of an element {#element-state}
 
 It happens that we want to validate the state of an element that changes depending
 on actions taken by user. For example, element contains text informing us if some file has been uploaded or not. 
@@ -91,7 +98,7 @@ element = $(cssSelector).shouldHave(exactText(<expectedText>));
 
 This way Selenide will wait for the default timeout period for the element to change its state. We can check it with no additional lines of code and we can be sure that Selenide will really wait for it. 
 
-### What's next?
+### What's next? {#whats-next}
 
 These are just very basic ideas and examples on how to “wait” with Selenide. There are many more ways of doing it, and the fact is that now we have a lot of powerful tools to write our tests with real and effective waits that don’t need to be fixed with additional “sleeps”. It’s up to you what assertions will be added to your tests. Just make it smart and don’t waste the time, it’s a valuable thing :) 
 

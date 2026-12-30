@@ -19,7 +19,15 @@ It allows you doing things that are impossible with pure WebDriver.
 
 Let me show few examples from real projects.  
 
-## Pick a date
+* [Pick a date](#pick-a-date)
+* [Hide the calendar](#hide-calendar)
+* [Flip a flipper](#flip-flipper)
+* [Choose and option in bootstrap select](#bootstrap-select)
+* [Slider](#slider)
+* [But it's not real?](#not-real)
+* [What's next?](#whats-next)
+
+## Pick a date {#pick-a-date}
 
 There is a lot of different "date pickers" out there. It's always a headache to pick a date using them.  
 
@@ -57,7 +65,7 @@ It's **fast and stable**.
 
 You might be confused because it's not the "real" way. We will discuss it in the end. Hold on. 
 
-## Hide the calendar
+## Hide the calendar {#hide-calendar}
 
 Assuming that the calendar was opened, how to close it?
 
@@ -82,7 +90,7 @@ It's **fast and stable**.
 
 
 
-## Flip a flipper
+## Flip a flipper {#flip-flipper}
 
 Imagine a page with "flipper" for choosing a card. To select a card, user has to make a right finger movement in a right direction.  
 _How to emulate it with Selenium?_
@@ -103,7 +111,7 @@ Yes, it's not trivial. We had to dive into the flipper's code and understand wha
 And call similar JS code from test. Yes, you need to apply your head, but this solution is **fast and stable.** 
 
 
-## Choose and option in bootstrap select
+## Choose and option in bootstrap select {#bootstrap-select}
 
 Many UI frameworks replace the standard `<select>` with custom home-made "nice"/"usable" elements, made from 
 bunch of `<div>`s, `<span>`s, `<li>`s etc. with bunch of CSS classes and styles. It's always a pain for automation.
@@ -137,7 +145,7 @@ By the way, with the help of [`execute` method](https://selenide.org/2019/09/02/
 $(By.name("operationCode")).execute(selectBootstrap("11100"));
 ``` 
 
-## Slider
+## Slider {#slider}
 
 There is a slider on a page. User can drag the slider back and forth from 0 to 100.  
 How to do it in test?
@@ -167,7 +175,7 @@ Again, we had to dive into the slider code. But it works. It's **fast and stable
 
 
 
-## But it's not real?
+## But it's not real? {#not-real}
 
 I know, many of you are frustrated because "it's not real, it's fake. Tests must emulate real user's behaviour.
 Otherwise tests can miss some real problem."
@@ -208,7 +216,7 @@ WebDriver sends a http request for each your command, and even - surprise! - app
 Live now with it. :)
 
 
-## What's next?
+## What's next? {#whats-next}
 
 That's it. It was the last post of Selenide Advent Calendar 2019. Uhhhh! 
 

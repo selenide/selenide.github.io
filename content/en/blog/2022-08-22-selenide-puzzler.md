@@ -24,7 +24,13 @@ We recently published a new [puzzler in Twitter](https://twitter.com/selenide/st
 2. $(".btn").shouldBe(visible).shouldBe(enabled);
 ```
 
-### Answer options
+* [Answer options](#answer-options)
+* [Correct answer](#correct-answer)
+* [The nuance](#nuance)
+* [Example](#example)
+* [Your puzzlers?](#your-puzzlers)
+
+### Answer options {#answer-options}
 
 You gave us many answers:
 * both lines work equally (the most popular answer)
@@ -33,7 +39,7 @@ You gave us many answers:
 * the first runs with one timeout, the second run with two timeouts
 * the first fails if one of conditions is false, the second fails if the element is not visible, but is enabled.
 
-### Correct answer
+### Correct answer {#correct-answer}
 
 In most cases both variants work equally. 
 
@@ -48,7 +54,7 @@ Both variants is "logical AND". In both cases Selenide will check that the eleme
 
 But there is a nuance.
 
-### The nuance
+### The nuance {#nuance}
 
 
 The difference will appear if the element meets the conditions not immediately, but after some time.
@@ -58,7 +64,7 @@ Moreover, the first condition should be met in less than 4 seconds, and the seco
 > The thing is that the method `shouldHave` has the timeout (by default 4 seconds), while conditions
 (`visible`, `enabled`, `cssClass`, `text`) don't have any timeouts - they can just check "matches" or "doesn't match". 
 
-### Example
+### Example {#example}
 
 For example, let's open [Traffic light](https://selenide.org/traffic-light.html).
 The light gets green after 3.5 seconds, and after next 3.5 seconds a text "Go!" appears on it.
@@ -83,7 +89,7 @@ Then the second `shouldHave` gets started which waits until the element gets tex
 
 Apparently, the closest answer was "the first runs with one timeout, the second run with two timeouts". 
 
-### Your puzzlers? 
+### Your puzzlers? {#your-puzzlers}
 
 Do you have your own puzzlers?
 Share with us! Send us! Send'em all! Let's guess them together!

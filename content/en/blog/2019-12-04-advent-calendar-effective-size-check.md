@@ -12,7 +12,13 @@ Hello!
 
 Today is December 4th, it's the Selenide Advent calendar, and in today's post I will show how to check a collection size effectively.  
 
-# How to effectively check a collection size?
+* [How to effectively check a collection size?](#how-to-check-size)
+* [The problem](#problem)
+* [The first try](#first-try)
+* [The second try](#second-try)
+* [What's now?](#whats-next)
+
+# How to effectively check a collection size? {#how-to-check-size}
 
 Selenide has convenient methods for checking collections. For example, this is how you can check that a book list contains exactly 3 books:
 
@@ -30,7 +36,7 @@ If this page implemented so that it contains much more books, and only some of t
 }
 ```
 
-## The problem
+## The problem {#problem}
 
 If the page contains a lot of books (say, a few dozens or more), this filtration can be slow (say, few seconds and more).  
 It's because method `filter(visible)` needs to call `WebElement.isDisplayed()` separately for each element in the
@@ -41,7 +47,7 @@ Probably tests run 3 days in your project, and few seconds don't really play any
 
 But if you care about effectiveness of your tests, go on.  
 
-## The first try
+## The first try {#first-try}
 
 How to speed up this check? The first idea is to filter elements right in the selector:
 
@@ -56,7 +62,7 @@ But this selector doesn't work.
 The problem is that there is no CSS selector `:visible`. It doesn't exist. Only JQuery can understand it. 
 
 
-## The second try
+## The second try {#second-try}
 
 Who saves us? Of course, JavaScript!
 
@@ -80,7 +86,7 @@ Now your check will be fast because it calls WebDriver method only once. And bro
 ```
 
 
-## What's now?
+## What's now? {#whats-next}
 
 Learn the power of JavaScript.   
 It allows many other tricks which can make your tests more fast and stable. 
